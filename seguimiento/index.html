@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seguimiento de metas por equipo · Demo</title>
+<meta name="description" content="Demo de un sistema de seguimiento de metas por equipo hecho con Google Sheets y Apps Script. Datos ficticios.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231f6f5c'/><path d='M22 70 L42 48 L56 60 L78 32' stroke='white' stroke-width='9' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<style>
+  :root{
+    --bg:#f5f6f4; --card:#fff; --ink:#1b1f1d; --muted:#5d6661; --line:#e2e6e3;
+    --brand:#1f6f5c; --brand-soft:#e3f1ec; --warn:#b7791f; --warn-soft:#fbf0dc; --bad:#b4451f; --bad-soft:#f8e5dd;
+    --s1:#1f6f5c; --s2:#7fb8a6; --s3:#d9e4df;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{--bg:#121514; --card:#1b1f1d; --ink:#eef2ef; --muted:#a3ada8; --line:#2c3330;
+      --brand:#58b39a; --brand-soft:#1d3a32; --warn:#e0a84a; --warn-soft:#3a2f1a; --bad:#e07a55; --bad-soft:#3b231b;
+      --s1:#58b39a; --s2:#2f6f5f; --s3:#2a3330}
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px 80px}
+  .demo{background:var(--warn-soft);color:var(--ink);border-bottom:1px solid var(--line);font-size:.85rem;padding:8px 20px;text-align:center}
+  .demo a{color:inherit;font-weight:600}
+  header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;padding:28px 0 18px}
+  header.top h1{margin:0;font-size:1.6rem;letter-spacing:-.01em}
+  header.top p{margin:4px 0 0;color:var(--muted)}
+  .pill{display:inline-flex;align-items:center;gap:6px;background:var(--brand-soft);color:var(--brand);border-radius:999px;padding:5px 12px;font-size:.82rem;font-weight:600}
+  nav.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:20px;overflow-x:auto}
+  nav.tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:10px 14px;font:inherit;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap}
+  nav.tabs button[aria-selected="true"]{color:var(--brand);border-bottom-color:var(--brand)}
+  section[hidden]{display:none}
+  .grid{display:grid;gap:16px}
+  .kpis{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+  .two{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .card h2{font-size:1rem;margin:0 0 4px}
+  .card .sub{color:var(--muted);font-size:.85rem;margin:0 0 14px}
+  .kpi .lbl{color:var(--muted);font-size:.82rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+  .kpi .val{font-size:2rem;font-weight:700;line-height:1.15;margin-top:6px}
+  .kpi .note{color:var(--muted);font-size:.85rem}
+  .bar{height:10px;background:var(--s3);border-radius:999px;overflow:hidden;margin-top:10px}
+  .bar > i{display:block;height:100%;background:var(--brand);border-radius:999px}
+  table{width:100%;border-collapse:collapse;font-size:.9rem}
+  th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+  th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  .rank-bar{display:flex;align-items:center;gap:8px;min-width:140px}
+  .rank-bar .bar{flex:1;margin:0;height:8px}
+  .tag{display:inline-block;padding:2px 8px;border-radius:6px;font-size:.78rem;font-weight:600}
+  .ok{background:var(--brand-soft);color:var(--brand)}
+  .pend{background:var(--warn-soft);color:var(--warn)}
+  .nov{background:var(--bad-soft);color:var(--bad)}
+  .scroll{overflow-x:auto}
+  svg text{fill:var(--muted);font-size:11px}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.82rem;color:var(--muted);margin-top:8px}
+  .legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+  .tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);padding:6px 9px;border-radius:7px;font-size:.8rem;opacity:0;transition:opacity .12s;z-index:20;max-width:240px}
+  .filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+  .filters select,.filters input{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+  .arch{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+  .arch .card h3{margin:0 0 8px;font-size:.95rem}
+  .arch ul{margin:0;padding-left:18px;color:var(--muted);font-size:.9rem}
+  .arch li{margin:3px 0}
+  .flow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:6px 0 18px}
+  .flow .node{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-weight:600}
+  .flow .arrow{color:var(--muted);font-size:1.2rem}
+  code{background:var(--s3);padding:1px 6px;border-radius:5px;font-size:.85em}
+  .muted{color:var(--muted)}
+  .demo-badge{position:fixed;left:16px;bottom:16px;z-index:30;background:rgba(20,20,20,.86);color:#fff;font:500 13px/1 system-ui,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+  .demo-badge:hover{background:#000}
+</style>
+</head>
+<body>
+<div class="demo">Versión demostrativa con <b>datos ficticios</b>. El sistema real es privado y no se conecta a esta página. <a href="/">← Volver al portafolio</a></div>
+<div class="wrap">
+
+<header class="top">
+  <div>
+    <h1>Seguimiento de metas por equipo</h1>
+    <p>Meta: <b>100 registros por equipo</b> · 11 equipos · cada registro se verifica en dos fuentes</p>
+  </div>
+  <span class="pill" id="corte"></span>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" aria-selected="true" data-tab="resumen">Resumen</button>
+  <button role="tab" aria-selected="false" data-tab="semanas">Semana a semana</button>
+  <button role="tab" aria-selected="false" data-tab="compromiso">Compromiso</button>
+  <button role="tab" aria-selected="false" data-tab="registros">Registros</button>
+  <button role="tab" aria-selected="false" data-tab="estructura">Cómo funciona</button>
+</nav>
+
+<!-- ============ RESUMEN ============ -->
+<section id="resumen">
+  <div class="grid kpis">
+    <div class="card kpi" id="k-total"><div class="lbl">Avance hacia la meta</div><div class="val"></div><div class="note"></div><div class="bar"><i></i></div></div>
+    <div class="card kpi" id="k-verif"><div class="lbl">Verificados en ambas fuentes</div><div class="val"></div><div class="note"></div></div>
+    <div class="card kpi" id="k-semana"><div class="lbl">Nuevos esta semana</div><div class="val"></div><div class="note"></div></div>
+    <div class="card kpi" id="k-datos"><div class="lbl">Registros con datos por completar</div><div class="val"></div><div class="note"></div></div>
+  </div>
+
+  <div class="grid two" style="margin-top:16px">
+    <div class="card">
+      <h2 id="h-ranking">Ranking por equipo</h2>
+      <p class="sub">Registros acumulados frente a la meta de 100, según el último corte semanal.</p>
+      <div class="scroll"><table id="t-ranking"><thead><tr><th>#</th><th>Equipo</th><th>Zona</th><th>Avance</th><th class="num">Registros</th></tr></thead><tbody></tbody></table></div>
+    </div>
+    <div class="card">
+      <h2 id="h-verif">Estado de verificación</h2>
+      <p class="sub">Cada registro se valida en dos fuentes externas. Al crearlo, la hoja lo marca como "Pendiente".</p>
+      <div id="c-verif"></div>
+      <div class="legend"><span style="--c:var(--s1)">Verificado</span><span style="--c:var(--warn)">Pendiente</span><span style="--c:var(--bad)">Con novedad</span></div>
+      <h2 style="margin-top:22px" id="h-calidad">Calidad de los datos</h2>
+      <p class="sub">Campos vacíos que la hoja anota en la columna de observaciones.</p>
+      <div id="c-calidad"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SEMANAS ============ -->
+<section id="semanas" hidden>
+  <div class="card">
+    <h2 id="h-semanas">Registros acumulados por semana</h2>
+    <p class="sub">Cada domingo a las 8 p. m. un activador de Apps Script guarda un corte en la pestaña Historial.</p>
+    <div id="c-semanas"></div>
+    <div class="legend"><span style="--c:var(--s1)">Acumulado</span><span style="--c:var(--s2)">Nuevos en la semana</span><span style="--c:var(--bad)">Ritmo necesario para la meta</span></div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h2>Nuevos registros por equipo y semana</h2>
+    <p class="sub">Muestra qué equipos sostienen el ritmo y cuáles se estancaron.</p>
+    <div class="scroll"><table id="t-semanas"></table></div>
+  </div>
+</section>
+
+<!-- ============ COMPROMISO ============ -->
+<section id="compromiso" hidden>
+  <div class="card">
+    <h2>Compromiso semanal de los equipos</h2>
+    <p class="sub">Pestaña Seguimiento: tiempo de respuesta, envío del reporte semanal y asistencia a la reunión.</p>
+    <div class="filters"><label>Semana <select id="f-semana"></select></label></div>
+    <div class="scroll"><table id="t-compromiso"><thead><tr><th>Equipo</th><th class="num">Horas de respuesta</th><th>Reporte semanal</th><th>Asistió a la reunión</th></tr></thead><tbody></tbody></table></div>
+  </div>
+</section>
+
+<!-- ============ REGISTROS ============ -->
+<section id="registros" hidden>
+  <div class="card">
+    <h2>Registros</h2>
+    <p class="sub">Estructura de la pestaña Personas. Los nombres y documentos son inventados y aparecen enmascarados.</p>
+    <div class="filters">
+      <select id="f-equipo"><option value="">Todos los equipos</option></select>
+      <select id="f-estado"><option value="">Cualquier verificación</option><option>Verificado</option><option>Pendiente</option><option>Con novedad</option></select>
+      <input id="f-buscar" type="search" placeholder="Buscar registro…">
+    </div>
+    <div class="scroll"><table id="t-registros"><thead><tr><th>ID</th><th>Registro</th><th>Equipo</th><th>Vínculo</th><th>Zona</th><th class="num">Semana</th><th>Fuente 1</th><th>Fuente 2</th><th>Observaciones</th></tr></thead><tbody></tbody></table></div>
+    <p class="muted" id="n-registros" style="font-size:.85rem;margin:10px 0 0"></p>
+  </div>
+</section>
+
+<!-- ============ ESTRUCTURA ============ -->
+<section id="estructura" hidden>
+  <div class="card">
+    <h2>Arquitectura</h2>
+    <p class="sub">Todo funciona dentro de Google Workspace, sin servidores ni costos de hosting.</p>
+    <div class="flow">
+      <div class="node">Excel de cada equipo</div><div class="arrow">→</div>
+      <div class="node">Hoja de Google (base de datos)</div><div class="arrow">→</div>
+      <div class="node">Apps Script</div><div class="arrow">→</div>
+      <div class="node">Tablero web privado</div>
+    </div>
+    <div class="arch">
+      <div class="card">
+        <h3>Hoja de Google: 5 pestañas</h3>
+        <ul>
+          <li><b>Personas</b>: un registro por fila, con equipo, vínculo, zona, fecha, semana, las dos verificaciones y observaciones.</li>
+          <li><b>Lideres</b>: equipo, zona y meta.</li>
+          <li><b>Seguimiento</b>: compromiso semanal de cada equipo.</li>
+          <li><b>Historial</b>: un corte por semana.</li>
+          <li><b>Autorizados</b>: correos con acceso al tablero.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Automatizaciones (Apps Script)</h3>
+        <ul>
+          <li>Al agregar un registro, la hoja completa sola la fecha, calcula la semana y marca ambas verificaciones como "Pendiente".</li>
+          <li><code>guardarCorteSemanal</code> corre con un activador cada domingo a las 8 p. m. y guarda el corte en Historial.</li>
+          <li>La carga de listados evita duplicados por documento y anota los datos que faltan.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Tablero web</h3>
+        <ul>
+          <li>Publicado como aplicación web de Apps Script (<code>doGet</code>), que lee la hoja en vivo.</li>
+          <li>Control de acceso: solo entran los correos de la pestaña Autorizados. A los demás se les muestra una página de acceso denegado.</li>
+          <li>Indicadores, ranking, evolución semanal y calidad de datos, calculados al abrir la página.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Esta demo</h3>
+        <ul>
+          <li>Reproduce la interfaz con datos generados al azar (semilla fija), sin conexión a la hoja real.</li>
+          <li>No contiene nombres, documentos, teléfonos ni ubicaciones reales.</li>
+          <li>HTML, CSS y JavaScript sin librerías; gráficos en SVG.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+<a href="/" class="demo-badge" title="Volver al portafolio">← Portafolio · datos ficticios</a>
+<div class="tip" id="tip"></div>
+
+<script>
+/* ===================== Datos ficticios (semilla fija) ===================== */
+let seed = 20261109;
+const rnd = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+const pick = (a) => a[Math.floor(rnd() * a.length)];
+
+const EQUIPOS = [
+  ["Equipo Norte","Zona 1"],["Equipo Sur","Zona 2"],["Equipo Centro","Zona 3"],["Equipo Oriente","Zona 4"],
+  ["Equipo Occidente","Zona 5"],["Equipo Cerros","Zona 1"],["Equipo Río","Zona 2"],["Equipo Llano","Zona 3"],
+  ["Equipo Bosque","Zona 4"],["Equipo Valle","Zona 5"],["Equipo Lago","Zona 1"]
+];
+const META = 100, SEMANAS = 6;
+const RITMO = [9.5, 8.2, 7.4, 6.8, 6, 5.1, 4.4, 3.2, 2.1, 1.2, 0];   // registros promedio por semana de cada equipo
+const VINCULOS = ["Familia","Amistad","Vecindad","Trabajo"];
+
+const registros = [];
+let n = 0;
+EQUIPOS.forEach(([equipo, zona], i) => {
+  for (let s = 1; s <= SEMANAS; s++) {
+    const nuevos = Math.max(0, Math.round(RITMO[i] * (0.55 + rnd() * 0.9) * (s === 1 ? 1.4 : 1)));
+    for (let k = 0; k < nuevos; k++) {
+      n++;
+      const edad = SEMANAS - s;                    // los más antiguos tienen más probabilidad de estar verificados
+      const v = () => { const r = rnd(); return r < 0.12 * edad ? "Verificado" : r < 0.12 * edad + 0.04 ? "Con novedad" : "Pendiente"; };
+      const f1 = v(), f2 = f1 === "Verificado" ? v() : (rnd() < 0.85 ? "Pendiente" : "Con novedad");
+      const obs = [];
+      const sinZona = rnd() < 0.09, sinVinculo = rnd() < 0.05, sinDoc = rnd() < 0.015;
+      if (sinZona) obs.push("Falta zona");
+      if (sinVinculo) obs.push("Falta vínculo");
+      if (sinDoc) obs.push("Falta documento");
+      registros.push({
+        id: sinDoc ? "" : "•••• " + String(1000 + Math.floor(rnd() * 9000)),
+        nombre: "Registro " + String(n).padStart(4, "0"),
+        equipo, vinculo: sinVinculo ? "" : pick(VINCULOS), zona: sinZona ? "" : zona,
+        semana: s, f1, f2, obs: obs.join(" · ")
+      });
+    }
+  }
+});
+
+const seguimiento = [];
+EQUIPOS.forEach(([equipo], i) => {
+  for (let s = 1; s <= SEMANAS; s++) {
+    const activo = RITMO[i] > 1;
+    seguimiento.push({ semana: s, equipo,
+      horas: activo ? Math.round(2 + rnd() * (6 + i * 3)) : Math.round(30 + rnd() * 40),
+      reporte: activo ? rnd() < 0.85 - i * 0.04 : false,
+      asistio: activo ? rnd() < 0.9 - i * 0.05 : rnd() < 0.2 });
+  }
+});
+
+/* ===================== Utilidades ===================== */
+const $ = (s) => document.querySelector(s);
+const fmt = (x) => x.toLocaleString("es-CO");
+const pct = (a, b) => Math.round((a / b) * 100);
+const el = (tag, attrs = {}, text) => { const e = document.createElement(tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; };
+const svgEl = (tag, attrs = {}) => { const e = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
+const tip = $("#tip");
+const showTip = (ev, txt) => { tip.textContent = txt; tip.style.opacity = 1; const x = Math.min(ev.clientX + 12, innerWidth - 250); tip.style.left = x + "px"; tip.style.top = (ev.clientY + 12) + "px"; };
+const hideTip = () => { tip.style.opacity = 0; };
+const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const tagClass = (e) => e === "Verificado" ? "ok" : e === "Pendiente" ? "pend" : "nov";
+
+/* ===================== Resumen ===================== */
+const total = registros.length, metaTotal = META * EQUIPOS.length;
+const verifAmbas = registros.filter(r => r.f1 === "Verificado" && r.f2 === "Verificado").length;
+const estaSemana = registros.filter(r => r.semana === SEMANAS).length;
+const semanaAnterior = registros.filter(r => r.semana === SEMANAS - 1).length;
+const conFaltantes = registros.filter(r => r.obs).length;
+
+$("#corte").textContent = "Último corte: semana " + SEMANAS;
+$("#k-total .val").textContent = fmt(total) + " / " + fmt(metaTotal);
+$("#k-total .note").textContent = pct(total, metaTotal) + " % de la meta";
+$("#k-total .bar i").style.width = pct(total, metaTotal) + "%";
+$("#k-verif .val").textContent = fmt(verifAmbas);
+$("#k-verif .note").textContent = pct(verifAmbas, total) + " % de los registros";
+$("#k-semana .val").textContent = fmt(estaSemana);
+$("#k-semana .note").textContent = (estaSemana >= semanaAnterior ? "▲ " : "▼ ") + Math.abs(estaSemana - semanaAnterior) + " frente a la semana anterior";
+$("#k-datos .val").textContent = fmt(conFaltantes);
+$("#k-datos .note").textContent = "Anotados en observaciones";
+
+const porEquipo = EQUIPOS.map(([equipo, zona]) => ({ equipo, zona, n: registros.filter(r => r.equipo === equipo).length }))
+  .sort((a, b) => b.n - a.n);
+const tbR = $("#t-ranking tbody");
+porEquipo.forEach((e, i) => {
+  const tr = el("tr");
+  tr.append(el("td", {}, i + 1), el("td", {}, e.equipo), el("td", { class: "muted" }, e.zona));
+  const td = el("td"); const wrap = el("div", { class: "rank-bar" }); const bar = el("div", { class: "bar" }); const fill = el("i");
+  fill.style.width = Math.min(100, e.n) + "%"; if (e.n === 0) fill.style.background = "transparent";
+  bar.append(fill); wrap.append(bar, el("span", { class: "muted" }, Math.min(100, e.n) + " %")); td.append(wrap);
+  tr.append(td, el("td", { class: "num" }, e.n));
+  tbR.append(tr);
+});
+
+function barrasApiladas(cont, filas) {
+  cont.innerHTML = "";
+  const W = cont.clientWidth || 320, rowH = 30, pad = 70, H = filas.length * (rowH + 10);
+  const svg = svgEl("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}` });
+  const colores = { "Verificado": css("--s1"), "Pendiente": css("--warn"), "Con novedad": css("--bad") };
+  filas.forEach((f, i) => {
+    const y = i * (rowH + 10);
+    const t = svgEl("text", { x: 0, y: y + rowH / 2 + 4 }); t.textContent = f.label; svg.append(t);
+    let x = pad; const tot = f.partes.reduce((a, p) => a + p[1], 0);
+    f.partes.forEach(([k, v]) => {
+      const w = (W - pad) * v / tot;
+      const r = svgEl("rect", { x, y, width: Math.max(0, w - 1), height: rowH, rx: 4, fill: colores[k] });
+      r.addEventListener("mousemove", (ev) => showTip(ev, `${f.label} · ${k}: ${fmt(v)} (${pct(v, tot)} %)`));
+      r.addEventListener("mouseleave", hideTip);
+      svg.append(r); x += w;
+    });
+  });
+  cont.append(svg);
+}
+const contar = (campo) => ["Verificado", "Pendiente", "Con novedad"].map(k => [k, registros.filter(r => r[campo] === k).length]);
+
+function barrasSimples(cont, filas) {
+  cont.innerHTML = "";
+  const max = Math.max(...filas.map(f => f[1]), 1);
+  filas.forEach(([lbl, v]) => {
+    const row = el("div", { class: "rank-bar" }); row.style.margin = "6px 0";
+    const l = el("span", {}, lbl); l.style.minWidth = "130px"; l.style.fontSize = ".88rem";
+    const bar = el("div", { class: "bar" }); const fill = el("i"); fill.style.width = (v / max * 100) + "%"; fill.style.background = css("--warn"); bar.append(fill);
+    row.append(l, bar, el("span", { class: "muted" }, fmt(v)));
+    cont.append(row);
+  });
+}
+
+/* ===================== Semana a semana ===================== */
+function graficoSemanas(cont) {
+  cont.innerHTML = "";
+  const W = cont.clientWidth || 600, H = 280, L = 44, R = 12, T = 14, B = 30;
+  const nuevos = [], acum = []; let a = 0;
+  for (let s = 1; s <= SEMANAS; s++) { const x = registros.filter(r => r.semana === s).length; nuevos.push(x); a += x; acum.push(a); }
+  const SEMANAS_META = 20;                        // horizonte supuesto para alcanzar la meta
+  const ritmo = acum.map((_, i) => metaTotal * (i + 1) / SEMANAS_META);
+  const ymax = Math.max(...acum, ...ritmo) * 1.1;
+  const x = (i) => L + (W - L - R) * (i + 0.5) / SEMANAS, y = (v) => T + (H - T - B) * (1 - v / ymax);
+  const svg = svgEl("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}` });
+  for (let g = 0; g <= 4; g++) {
+    const v = ymax * g / 4;
+    svg.append(svgEl("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: css("--line") }));
+    const t = svgEl("text", { x: L - 6, y: y(v) + 4, "text-anchor": "end" }); t.textContent = Math.round(v); svg.append(t);
+  }
+  const bw = (W - L - R) / SEMANAS * 0.5;
+  nuevos.forEach((v, i) => {
+    const r = svgEl("rect", { x: x(i) - bw / 2, y: y(v), width: bw, height: y(0) - y(v), rx: 4, fill: css("--s2") });
+    r.addEventListener("mousemove", (ev) => showTip(ev, `Semana ${i + 1}: ${fmt(v)} nuevos · ${fmt(acum[i])} acumulados`));
+    r.addEventListener("mouseleave", hideTip); svg.append(r);
+    const t = svgEl("text", { x: x(i), y: H - 10, "text-anchor": "middle" }); t.textContent = "Sem " + (i + 1); svg.append(t);
+  });
+  const linea = (vals, color, dash) => {
+    svg.append(svgEl("path", { d: vals.map((v, i) => (i ? "L" : "M") + x(i) + " " + y(v)).join(" "), fill: "none", stroke: color, "stroke-width": 2.5, "stroke-dasharray": dash || "" }));
+  };
+  linea(ritmo, css("--bad"), "5 5");
+  linea(acum, css("--s1"));
+  acum.forEach((v, i) => {
+    const c = svgEl("circle", { cx: x(i), cy: y(v), r: 4.5, fill: css("--s1") });
+    c.addEventListener("mousemove", (ev) => showTip(ev, `Semana ${i + 1}: ${fmt(v)} acumulados (meta del ritmo: ${fmt(Math.round(ritmo[i]))})`));
+    c.addEventListener("mouseleave", hideTip); svg.append(c);
+  });
+  cont.append(svg);
+}
+
+function tablaSemanas() {
+  const t = $("#t-semanas"); t.innerHTML = "";
+  const head = el("tr"); head.append(el("th", {}, "Equipo"));
+  for (let s = 1; s <= SEMANAS; s++) head.append(el("th", { class: "num" }, "Sem " + s));
+  head.append(el("th", { class: "num" }, "Total"));
+  const thead = el("thead"); thead.append(head); t.append(thead);
+  const tb = el("tbody");
+  porEquipo.forEach(e => {
+    const tr = el("tr"); tr.append(el("td", {}, e.equipo));
+    for (let s = 1; s <= SEMANAS; s++) {
+      const v = registros.filter(r => r.equipo === e.equipo && r.semana === s).length;
+      const td = el("td", { class: "num" }, v || "—"); if (!v) td.style.color = css("--bad"); tr.append(td);
+    }
+    tr.append(el("td", { class: "num" }, e.n)); tb.append(tr);
+  });
+  t.append(tb);
+}
+
+/* ===================== Compromiso ===================== */
+const fS = $("#f-semana");
+for (let s = SEMANAS; s >= 1; s--) fS.append(el("option", { value: s }, "Semana " + s));
+function tablaCompromiso() {
+  const s = +fS.value, tb = $("#t-compromiso tbody"); tb.innerHTML = "";
+  seguimiento.filter(r => r.semana === s).sort((a, b) => a.horas - b.horas).forEach(r => {
+    const tr = el("tr"); tr.append(el("td", {}, r.equipo));
+    const h = el("td", { class: "num" }, r.horas + " h"); if (r.horas > 24) h.style.color = css("--bad"); tr.append(h);
+    const t1 = el("td"); t1.append(el("span", { class: "tag " + (r.reporte ? "ok" : "nov") }, r.reporte ? "Enviado" : "No enviado"));
+    const t2 = el("td"); t2.append(el("span", { class: "tag " + (r.asistio ? "ok" : "nov") }, r.asistio ? "Sí" : "No"));
+    tr.append(t1, t2); tb.append(tr);
+  });
+}
+fS.addEventListener("change", tablaCompromiso);
+
+/* ===================== Registros ===================== */
+const fE = $("#f-equipo"), fEs = $("#f-estado"), fB = $("#f-buscar");
+EQUIPOS.forEach(([e]) => fE.append(el("option", {}, e)));
+function tablaRegistros() {
+  const q = fB.value.toLowerCase().trim();
+  const filas = registros.filter(r => (!fE.value || r.equipo === fE.value) && (!fEs.value || r.f1 === fEs.value || r.f2 === fEs.value)
+    && (!q || (r.nombre + " " + r.equipo + " " + r.obs).toLowerCase().includes(q)));
+  const tb = $("#t-registros tbody"); tb.innerHTML = "";
+  filas.slice(0, 60).forEach(r => {
+    const tr = el("tr");
+    tr.append(el("td", { class: "muted" }, r.id || "—"), el("td", {}, r.nombre), el("td", {}, r.equipo), el("td", {}, r.vinculo || "—"), el("td", {}, r.zona || "—"), el("td", { class: "num" }, r.semana));
+    [r.f1, r.f2].forEach(v => { const td = el("td"); td.append(el("span", { class: "tag " + tagClass(v) }, v)); tr.append(td); });
+    tr.append(el("td", { class: "muted" }, r.obs || ""));
+    tb.append(tr);
+  });
+  $("#n-registros").textContent = filas.length > 60 ? `Se muestran 60 de ${fmt(filas.length)} registros.` : `${fmt(filas.length)} registros.`;
+}
+[fE, fEs].forEach(x => x.addEventListener("change", tablaRegistros));
+fB.addEventListener("input", tablaRegistros);
+
+/* ===================== Pestañas y dibujo ===================== */
+function dibujar() {
+  barrasApiladas($("#c-verif"), [{ label: "Fuente 1", partes: contar("f1") }, { label: "Fuente 2", partes: contar("f2") }]);
+  barrasSimples($("#c-calidad"), [
+    ["Falta zona", registros.filter(r => r.obs.includes("zona")).length],
+    ["Falta vínculo", registros.filter(r => r.obs.includes("vínculo")).length],
+    ["Falta documento", registros.filter(r => r.obs.includes("documento")).length]]);
+  if (!$("#semanas").hidden) graficoSemanas($("#c-semanas"));
+}
+function abrir(tab) {
+  const b = document.querySelector(`nav.tabs button[data-tab="${tab}"]`);
+  if (!b) return;
+  document.querySelectorAll("nav.tabs button").forEach(x => x.setAttribute("aria-selected", x === b));
+  document.querySelectorAll(".wrap > section").forEach(s => s.hidden = s.id !== tab);
+  dibujar();
+}
+document.querySelectorAll("nav.tabs button").forEach(b => b.addEventListener("click", () => {
+  abrir(b.dataset.tab);
+  history.replaceState(null, "", "#" + b.dataset.tab);
+}));
+tablaSemanas(); tablaCompromiso(); tablaRegistros(); dibujar();
+if (location.hash) { abrir(location.hash.slice(1)); setTimeout(() => scrollTo(0, 0), 0); }
+let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(dibujar, 150); });
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", dibujar);
+</script>
+</body>
+</html>
