@@ -1,0 +1,1834 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lugares Artísticos de La Candelaria · Bogotá</title>
+<meta name="description" content="Mapa y directorio de los espacios artísticos y culturales de La Candelaria, Bogotá." />
+
+<!-- Tipografías -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Mapa interactivo: Leaflet + OpenStreetMap -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<!-- Datos: Google Sheets publicado como CSV (no se necesita SheetJS) -->
+<!-- Respaldo de datos (permite abrir la página también con doble clic) -->
+<script>
+/* Respaldo de datos generado automáticamente desde datos.xlsx.
+   Permite que la página funcione al abrirla por doble clic.
+   NO editar a mano: edita datos.xlsx (la fuente principal). */
+window.DATOS = [
+ {
+  "nombre": "Museo Botero",
+  "tipo": "Museo",
+  "foto": "imagenes/museo-botero.jpg",
+  "responsable": "Banco de la República",
+  "direccion": "Calle 11 #4-41",
+  "contacto": "(601) 343 1316",
+  "fundacion": "2000",
+  "vocacion": "pura",
+  "vocacionDetalle": "Solo cultura · entrada gratuita",
+  "descripcion": "Colección donada por Fernando Botero: obra propia y arte internacional (Picasso, Dalí, Monet).",
+  "reconocimiento": "Uno de los museos más visitados de Colombia.",
+  "lat": 4.5967,
+  "lng": -74.07337,
+  "aprox": false
+ },
+ {
+  "nombre": "Museo del Oro",
+  "tipo": "Museo",
+  "foto": "imagenes/museo-del-oro.jpg",
+  "responsable": "Banco de la República",
+  "direccion": "Carrera 6 #15-88",
+  "contacto": "(601) 343 2222",
+  "fundacion": "1939",
+  "vocacion": "pura",
+  "vocacionDetalle": "Solo cultura",
+  "descripcion": "Mayor colección de orfebrería prehispánica del mundo, con más de 34.000 piezas de oro.",
+  "reconocimiento": "Referente cultural de América Latina.",
+  "lat": 4.60192,
+  "lng": -74.072,
+  "aprox": false
+ },
+ {
+  "nombre": "Casa de Moneda",
+  "tipo": "Museo",
+  "foto": "imagenes/casa-moneda.jpg",
+  "responsable": "Banco de la República",
+  "direccion": "Calle 11 #4-93",
+  "contacto": "(601) 343 1316",
+  "fundacion": "Edificio s. XVII",
+  "vocacion": "pura",
+  "vocacionDetalle": "Solo cultura · entrada gratuita",
+  "descripcion": "Historia del dinero en Colombia y colección de arte, en una casona colonial.",
+  "reconocimiento": "Patrimonio arquitectónico colonial.",
+  "lat": 4.596922,
+  "lng": -74.07337,
+  "aprox": false
+ },
+ {
+  "nombre": "Museo Colonial",
+  "tipo": "Museo",
+  "foto": "imagenes/museo-colonial.jpg",
+  "responsable": "Ministerio de Cultura",
+  "direccion": "Carrera 6 #9-77",
+  "contacto": "(601) 341 6017",
+  "fundacion": "1942",
+  "vocacion": "pura",
+  "vocacionDetalle": "Solo cultura",
+  "descripcion": "Arte del periodo colonial neogranadino: pintura, escultura y mobiliario.",
+  "reconocimiento": "Antiguo claustro de la Compañía de Jesús.",
+  "lat": 4.596638,
+  "lng": -74.075163,
+  "aprox": false
+ },
+ {
+  "nombre": "Museo de Bogotá",
+  "tipo": "Museo",
+  "foto": "imagenes/museo-bogota.jpg",
+  "responsable": "Instituto Distrital de Patrimonio Cultural (IDPC)",
+  "direccion": "Carrera 4 #10-18 (Casa Sámano)",
+  "contacto": "(601) 282 0488",
+  "fundacion": "1969",
+  "vocacion": "pura",
+  "vocacionDetalle": "Solo cultura",
+  "descripcion": "Relata la historia urbana y la transformación de Bogotá.",
+  "reconocimiento": "Gestionado por el patrimonio distrital.",
+  "lat": 4.596213,
+  "lng": -74.072858,
+  "aprox": false
+ },
+ {
+  "nombre": "Museo de la Independencia – Casa del Florero",
+  "tipo": "Museo",
+  "foto": "imagenes/casa-florero.jpg",
+  "responsable": "Ministerio de Cultura",
+  "direccion": "Carrera 7 #11-28 (esq. Plaza de Bolívar)",
+  "contacto": "(601) 334 4150",
+  "fundacion": "1960",
+  "vocacion": "pura",
+  "vocacionDetalle": "Solo cultura",
+  "descripcion": "Casa del episodio del Florero de Llorente (20 de julio de 1810).",
+  "reconocimiento": "Sitio fundacional de la independencia.",
+  "lat": 4.59835,
+  "lng": -74.0751,
+  "aprox": false
+ },
+ {
+  "nombre": "Museo Militar de Colombia",
+  "tipo": "Museo",
+  "foto": "imagenes/museo-militar.jpg",
+  "responsable": "Ejército Nacional de Colombia",
+  "direccion": "Calle 10 #4-92",
+  "contacto": "Por confirmar",
+  "fundacion": "Por confirmar",
+  "vocacion": "pura",
+  "vocacionDetalle": "Solo cultura · entrada gratuita",
+  "descripcion": "Historia militar de Colombia: armas, uniformes y vehículos, en casona colonial.",
+  "reconocimiento": "Entrada libre al público.",
+  "lat": 4.59625,
+  "lng": -74.07389,
+  "aprox": false
+ },
+ {
+  "nombre": "Museo Iglesia Santa Clara",
+  "tipo": "Museo",
+  "foto": "imagenes/santa-clara.jpg",
+  "responsable": "Ministerio de Cultura",
+  "direccion": "Carrera 8 #8-91",
+  "contacto": "(601) 337 6762",
+  "fundacion": "1647 (iglesia)",
+  "vocacion": "pura",
+  "vocacionDetalle": "Solo cultura",
+  "descripcion": "Iglesia barroca convertida en museo, con bóveda decorada y arte religioso.",
+  "reconocimiento": "Una de las iglesias más ornamentadas del país.",
+  "lat": 4.59667,
+  "lng": -74.07722,
+  "aprox": false
+ },
+ {
+  "nombre": "Casa Museo Quinta de Bolívar",
+  "tipo": "Museo",
+  "foto": "imagenes/quinta-bolivar.jpg",
+  "responsable": "Ministerio de Cultura",
+  "direccion": "Calle 20 #2-91 Este (al pie de Monserrate)",
+  "contacto": "(601) 336 6410",
+  "fundacion": "1922 (museo)",
+  "vocacion": "pura",
+  "vocacionDetalle": "Solo cultura",
+  "descripcion": "Casa de descanso de Simón Bolívar; conserva objetos originales y jardines coloniales.",
+  "reconocimiento": "Monumento Nacional.",
+  "lat": 4.5994,
+  "lng": -74.0647,
+  "aprox": true
+ },
+ {
+  "nombre": "Teatro Colón",
+  "tipo": "Teatro",
+  "foto": "imagenes/teatro-colon.jpg",
+  "responsable": "Centro Nacional de las Artes Delia Zapata Olivella (MinCultura)",
+  "direccion": "Calle 10 #5-32",
+  "contacto": "(601) 381 6380",
+  "fundacion": "1892",
+  "vocacion": "pura",
+  "vocacionDetalle": "Solo cultura",
+  "descripcion": "Teatro nacional de Colombia; arquitectura neoclásica con telón pintado a mano.",
+  "reconocimiento": "Monumento Nacional; visitas guiadas gratuitas.",
+  "lat": 4.59667,
+  "lng": -74.0744,
+  "aprox": false
+ },
+ {
+  "nombre": "Teatro La Candelaria",
+  "tipo": "Teatro",
+  "foto": "imagenes/teatro-candelaria.jpg",
+  "responsable": "Corporación Teatro La Candelaria (fund. Santiago García)",
+  "direccion": "Calle 12 #2-59",
+  "contacto": "(601) 281 4814",
+  "fundacion": "1966",
+  "vocacion": "pura",
+  "vocacionDetalle": "Solo cultura",
+  "descripcion": "Pionero de la Creación Colectiva y la dramaturgia nacional en Colombia.",
+  "reconocimiento": "Numerosos premios internacionales; +59 años de trayectoria.",
+  "lat": 4.596495,
+  "lng": -74.070737,
+  "aprox": false
+ },
+ {
+  "nombre": "Sala Seki Sano",
+  "tipo": "Teatro",
+  "foto": "imagenes/seki-sano.jpg",
+  "responsable": "Corporación Colombiana de Teatro",
+  "direccion": "Calle 12 #2-65",
+  "contacto": "Por confirmar",
+  "fundacion": "Por confirmar",
+  "vocacion": "pura",
+  "vocacionDetalle": "Solo cultura",
+  "descripcion": "Sala de la Corporación Colombiana de Teatro; creación, formación y festivales.",
+  "reconocimiento": "Sala concertada del Distrito.",
+  "lat": 4.596558,
+  "lng": -74.07084,
+  "aprox": false
+ },
+ {
+  "nombre": "Teatro Tecal",
+  "tipo": "Teatro",
+  "foto": "imagenes/tecal.jpg",
+  "responsable": "Fundación Teatro Estudio Calarcá (TECAL)",
+  "direccion": "Calle 12B #2-70",
+  "contacto": "Por confirmar",
+  "fundacion": "1981",
+  "vocacion": "pura",
+  "vocacionDetalle": "Solo cultura",
+  "descripcion": "Crea, experimenta y promueve el arte dramático desde 1981.",
+  "reconocimiento": "Condecorada por el Concejo de Bogotá.",
+  "lat": 4.59665,
+  "lng": -74.07085,
+  "aprox": true
+ },
+ {
+  "nombre": "Teatro de Sueños",
+  "tipo": "Teatro",
+  "foto": "imagenes/teatro-suenos.jpg",
+  "responsable": "Por confirmar",
+  "direccion": "Calle 14 #12C-49",
+  "contacto": "Por confirmar",
+  "fundacion": "Por confirmar",
+  "vocacion": "pura",
+  "vocacionDetalle": "Solo cultura",
+  "descripcion": "Espacio escénico cercano al Chorro de Quevedo.",
+  "reconocimiento": "Por confirmar",
+  "lat": 4.59829,
+  "lng": -74.06840,
+  "aprox": false
+ },
+ {
+  "nombre": "Centro Cultural Gabriel García Márquez",
+  "tipo": "Centro cultural",
+  "foto": "imagenes/ccgm.jpg",
+  "responsable": "Fondo de Cultura Económica (FCE)",
+  "direccion": "Calle 11 #5-60",
+  "contacto": "(601) 283 2200",
+  "fundacion": "2008",
+  "vocacion": "mixta",
+  "vocacionDetalle": "Cultura + librería y café",
+  "descripcion": "Edificio de Rogelio Salmona; librería, salas de exposición y eventos.",
+  "reconocimiento": "Obra emblemática de la arquitectura colombiana.",
+  "lat": 4.5977,
+  "lng": -74.07402,
+  "aprox": false
+ },
+ {
+  "nombre": "Fundación Gilberto Alzate Avendaño (FUGA)",
+  "tipo": "Centro cultural",
+  "foto": "imagenes/fuga.jpg",
+  "responsable": "Secretaría de Cultura de Bogotá (Distrito)",
+  "direccion": "Calle 10 #3-16",
+  "contacto": "(601) 432 0410",
+  "fundacion": "1970",
+  "vocacion": "pura",
+  "vocacionDetalle": "Solo cultura",
+  "descripcion": "Centro cultural distrital: programación artística, exposiciones, conciertos y biblioteca.",
+  "reconocimiento": "Entidad cultural del centro de Bogotá.",
+  "lat": 4.595361,
+  "lng": -74.072413,
+  "aprox": false
+ },
+ {
+  "nombre": "Casa de Poesía Silva",
+  "tipo": "Centro cultural",
+  "foto": "imagenes/casa-poesia-silva.jpg",
+  "responsable": "Fundación Casa de Poesía Silva",
+  "direccion": "Calle 12C #3-41",
+  "contacto": "(601) 286 5710",
+  "fundacion": "1986",
+  "vocacion": "pura",
+  "vocacionDetalle": "Solo cultura",
+  "descripcion": "Casa del poeta José Asunción Silva; museo y centro literario.",
+  "reconocimiento": "Primera casa de poesía del mundo hispano; 40 años en 2026.",
+  "lat": 4.5988,
+  "lng": -74.07074,
+  "aprox": false
+ },
+ {
+  "nombre": "Biblioteca Luis Ángel Arango",
+  "tipo": "Biblioteca",
+  "foto": "imagenes/blaa.jpg",
+  "responsable": "Banco de la República",
+  "direccion": "Calle 11 #4-14",
+  "contacto": "(601) 343 1224",
+  "fundacion": "1958",
+  "vocacion": "pura",
+  "vocacionDetalle": "Solo cultura",
+  "descripcion": "Una de las bibliotecas más importantes de Latinoamérica; salas de exposición y conciertos.",
+  "reconocimiento": "Referente bibliotecario del continente.",
+  "lat": 4.59722,
+  "lng": -74.07278,
+  "aprox": false
+ },
+ {
+  "nombre": "Chorro de Quevedo",
+  "tipo": "Arte urbano",
+  "foto": "imagenes/chorro-quevedo.jpg",
+  "responsable": "Espacio público (Distrito)",
+  "direccion": "Calle 13 con Carrera 2 (Callejón del Embudo)",
+  "contacto": "Acceso libre",
+  "fundacion": "Sitio fundacional (1538)",
+  "vocacion": "mixta",
+  "vocacionDetalle": "Arte urbano + cafés y comercio",
+  "descripcion": "Plazoleta cuna de Bogotá; 15 murales entre el Callejón del Embudo y el de las Brujas.",
+  "reconocimiento": "Obras de Bastardilla, Ledania y Carlos Trilleras, entre otros.",
+  "lat": 4.59773,
+  "lng": -74.06969,
+  "aprox": false
+ },
+ {
+  "nombre": "Plaza de Bolívar",
+  "tipo": "Espacio público",
+  "foto": "imagenes/plaza-bolivar.jpg",
+  "responsable": "Espacio público (Distrito)",
+  "direccion": "Entre Calles 10 y 11 con Carreras 7 y 8",
+  "contacto": "Acceso libre",
+  "fundacion": "1539",
+  "vocacion": "mixta",
+  "vocacionDetalle": "Patrimonio + actos cívicos",
+  "descripcion": "Plaza principal de Bogotá, rodeada de la Catedral, el Capitolio y la Alcaldía.",
+  "reconocimiento": "Corazón histórico y político del país.",
+  "lat": 4.59806,
+  "lng": -74.0758,
+  "aprox": false
+ },
+ {
+  "nombre": "Iglesia de Nuestra Señora de la Candelaria",
+  "tipo": "Iglesia patrimonial",
+  "foto": "imagenes/iglesia-candelaria.jpg",
+  "responsable": "Agustinos Recoletos",
+  "direccion": "Calle 11 con Carrera 4",
+  "contacto": "Acceso libre",
+  "fundacion": "1703",
+  "vocacion": "pura",
+  "vocacionDetalle": "Patrimonio religioso",
+  "descripcion": "Templo que da nombre al barrio; fachada y retablos coloniales.",
+  "reconocimiento": "Monumento Nacional (1975).",
+  "lat": 4.59658,
+  "lng": -74.07248,
+  "aprox": false
+ },
+ {
+  "nombre": "Catedral Primada de Colombia",
+  "tipo": "Iglesia patrimonial",
+  "foto": "imagenes/catedral-primada.jpg",
+  "responsable": "Arquidiócesis de Bogotá",
+  "direccion": "Carrera 7 #10-80 (Plaza de Bolívar)",
+  "contacto": "Acceso libre",
+  "fundacion": "1823 (edificio actual)",
+  "vocacion": "pura",
+  "vocacionDetalle": "Patrimonio religioso",
+  "descripcion": "Joya del arte colonial; reposan los restos de Antonio Nariño y Gonzalo Jiménez de Quesada.",
+  "reconocimiento": "Principal templo del país.",
+  "lat": 4.59796,
+  "lng": -74.07524,
+  "aprox": false
+ },
+ {
+  "nombre": "Iglesia de San Francisco",
+  "tipo": "Iglesia patrimonial",
+  "foto": "imagenes/san-francisco.jpg",
+  "responsable": "Orden Franciscana",
+  "direccion": "Carrera 7 con Avenida Jiménez",
+  "contacto": "Acceso libre",
+  "fundacion": "1550 (fundación)",
+  "vocacion": "pura",
+  "vocacionDetalle": "Patrimonio religioso",
+  "descripcion": "Iglesia más antigua conservada de Bogotá; espectacular retablo dorado.",
+  "reconocimiento": "Tesoro del arte mudéjar y barroco.",
+  "lat": 4.60167,
+  "lng": -74.07333,
+  "aprox": false
+ },
+ {
+  "nombre": "Iglesia de San Ignacio",
+  "tipo": "Iglesia patrimonial",
+  "foto": "imagenes/san-ignacio.jpg",
+  "responsable": "Compañía de Jesús",
+  "direccion": "Calle 10 #6-27",
+  "contacto": "Acceso libre",
+  "fundacion": "1691",
+  "vocacion": "pura",
+  "vocacionDetalle": "Patrimonio religioso",
+  "descripcion": "Templo jesuita de estilo barroco; uno de los más imponentes del centro.",
+  "reconocimiento": "Patrimonio arquitectónico de la Colonia.",
+  "lat": 4.59667,
+  "lng": -74.07556,
+  "aprox": false
+ },
+ {
+  "nombre": "La Peluquería",
+  "tipo": "Espacio independiente",
+  "foto": "imagenes/la-peluqueria.jpg",
+  "responsable": "Melissa Páez (gestora)",
+  "direccion": "La Candelaria (dirección por confirmar)",
+  "contacto": "Por confirmar",
+  "fundacion": "2007",
+  "vocacion": "mixta",
+  "vocacionDetalle": "Peluquería artística + arte y diseño",
+  "descripcion": "Espacio alternativo que mezcla peluquería, artistas emergentes, diseño independiente y café.",
+  "reconocimiento": "Referente de la escena cultural alternativa del barrio.",
+  "lat": 4.5963,
+  "lng": -74.0722,
+  "aprox": true
+ },
+ {
+  "nombre": "Museo Arqueológico Casa del Marqués de San Jorge (MUSA)",
+  "tipo": "Museo",
+  "foto": "imagenes/musa.jpg",
+  "responsable": "Banco de la República – FIAN",
+  "direccion": "Carrera 6 #7-43",
+  "contacto": "Por confirmar",
+  "fundacion": "1784 (casa)",
+  "vocacion": "pura",
+  "vocacionDetalle": "Solo cultura",
+  "descripcion": "Casa colonial del Marqués de San Jorge; más de 13.000 piezas de cerámica prehispánica.",
+  "reconocimiento": "Mayor colección de cerámica precolombina del país.",
+  "lat": 4.594862,
+  "lng": -74.076239,
+  "aprox": false
+ },
+ {
+  "nombre": "Museo de Trajes Regionales",
+  "tipo": "Museo",
+  "foto": "imagenes/museo-trajes.jpg",
+  "responsable": "Universidad de América",
+  "direccion": "Calle 10 #6-26 (Casa de los Derechos del Hombre)",
+  "contacto": "(601) 282 6531",
+  "fundacion": "Por confirmar",
+  "vocacion": "pura",
+  "vocacionDetalle": "Solo cultura",
+  "descripcion": "Historia y tradición textil de Colombia en ocho salas permanentes.",
+  "reconocimiento": "Casa donde vivió Manuela Sáenz.",
+  "lat": 4.5962,
+  "lng": -74.07515,
+  "aprox": true
+ },
+ {
+  "nombre": "Camarín del Carmen",
+  "tipo": "Teatro",
+  "foto": "imagenes/camarin-carmen.jpg",
+  "responsable": "Compañía Camarín del Carmen",
+  "direccion": "Calle 9 con Carrera 5 (calle del Triunfo)",
+  "contacto": "Por confirmar",
+  "fundacion": "1604 (claustro)",
+  "vocacion": "mixta",
+  "vocacionDetalle": "Teatro + eventos",
+  "descripcion": "Antiguo claustro convertido en sala teatral con capacidad para 500 personas.",
+  "reconocimiento": "Una de las salas más prestigiosas de Colombia.",
+  "lat": 4.595218,
+  "lng": -74.074503,
+  "aprox": false
+ },
+ {
+  "nombre": "Teatro Libre del Centro",
+  "tipo": "Teatro",
+  "foto": "imagenes/teatro-libre.jpg",
+  "responsable": "Fundación Teatro Libre de Bogotá",
+  "direccion": "Calle 12B #2-44",
+  "contacto": "(601) 476 4934",
+  "fundacion": "1973",
+  "vocacion": "pura",
+  "vocacionDetalle": "Solo cultura",
+  "descripcion": "Sede histórica del Teatro Libre (170 butacas); grupo profesional desde 1973.",
+  "reconocimiento": "Más de 50 años y 100+ montajes.",
+  "lat": 4.5966,
+  "lng": -74.07075,
+  "aprox": true
+ },
+ {
+  "nombre": "Espacio Odeón",
+  "tipo": "Galería de arte",
+  "foto": "imagenes/espacio-odeon.jpg",
+  "responsable": "Fundación Teatro Odeón",
+  "direccion": "Carrera 5 #12C-73",
+  "contacto": "Por confirmar",
+  "fundacion": "2011",
+  "vocacion": "pura",
+  "vocacionDetalle": "Solo cultura",
+  "descripcion": "Centro de arte contemporáneo en el antiguo Teatro Popular de Bogotá.",
+  "reconocimiento": "Sede de ferias y exposiciones de arte contemporáneo.",
+  "lat": 4.600413,
+  "lng": -74.071667,
+  "aprox": false
+ },
+ {
+  "nombre": "Galería Santa Fe",
+  "tipo": "Galería de arte",
+  "foto": "imagenes/galeria-santa-fe.jpg",
+  "responsable": "IDARTES (Distrito)",
+  "direccion": "Carrera 1A entre Calles 12C y 12D",
+  "contacto": "Por confirmar",
+  "fundacion": "1981",
+  "vocacion": "pura",
+  "vocacionDetalle": "Solo cultura",
+  "descripcion": "Galería distrital dedicada a artistas jóvenes y emergentes de la ciudad.",
+  "reconocimiento": "Espacio público de circulación de arte desde 1981.",
+  "lat": 4.5982,
+  "lng": -74.07,
+  "aprox": true
+ },
+ {
+  "nombre": "Iglesia de San Agustín",
+  "tipo": "Iglesia patrimonial",
+  "foto": "imagenes/san-agustin.jpg",
+  "responsable": "Orden de San Agustín",
+  "direccion": "Carrera 7 con Calle 7",
+  "contacto": "Acceso libre",
+  "fundacion": "1667",
+  "vocacion": "pura",
+  "vocacionDetalle": "Patrimonio religioso",
+  "descripcion": "Templo colonial detrás de la Casa de Nariño; retablos dorados.",
+  "reconocimiento": "Monumento Nacional.",
+  "lat": 4.594262,
+  "lng": -74.077759,
+  "aprox": false
+ },
+ {
+  "nombre": "Santuario de Nuestra Señora del Carmen",
+  "tipo": "Iglesia patrimonial",
+  "foto": "imagenes/iglesia-carmen.jpg",
+  "responsable": "Comunidad Salesiana",
+  "direccion": "Carrera 5 #8-36",
+  "contacto": "Acceso libre",
+  "fundacion": "1938",
+  "vocacion": "pura",
+  "vocacionDetalle": "Patrimonio religioso",
+  "descripcion": "Iglesia de franjas rojas y blancas, estilo neogótico florentino.",
+  "reconocimiento": "Uno de los templos más fotografiados de Bogotá.",
+  "lat": 4.5944,
+  "lng": -74.0747,
+  "aprox": false
+ },
+ {
+  "nombre": "Iglesia de Nuestra Señora de Egipto",
+  "tipo": "Iglesia patrimonial",
+  "foto": "imagenes/egipto.jpg",
+  "responsable": "Arquidiócesis de Bogotá",
+  "direccion": "Carrera 4 Este #10-02 (barrio Egipto)",
+  "contacto": "Acceso libre",
+  "fundacion": "s. XVII",
+  "vocacion": "pura",
+  "vocacionDetalle": "Patrimonio religioso",
+  "descripcion": "Templo del tradicional barrio Egipto, en la parte alta de La Candelaria.",
+  "reconocimiento": "Eje de la fiesta de Reyes Magos del barrio.",
+  "lat": 4.593336,
+  "lng": -74.069046,
+  "aprox": false
+ },
+ {
+  "nombre": "Plazoleta del Rosario",
+  "tipo": "Espacio público",
+  "foto": "imagenes/plazoleta-rosario.jpg",
+  "responsable": "Espacio público (Distrito)",
+  "direccion": "Calle 12C con Carrera 6",
+  "contacto": "Acceso libre",
+  "fundacion": "Histórica",
+  "vocacion": "mixta",
+  "vocacionDetalle": "Patrimonio + comercio",
+  "descripcion": "Plazoleta junto a la Universidad del Rosario; estatua de Fray Cristóbal de Torres.",
+  "reconocimiento": "Punto histórico del centro.",
+  "lat": 4.600765,
+  "lng": -74.072915,
+  "aprox": false
+ },
+ {
+  "nombre": "Plaza de Mercado La Concordia",
+  "tipo": "Espacio público",
+  "foto": "imagenes/plaza-concordia.jpg",
+  "responsable": "IPES (Distrito)",
+  "direccion": "Carrera 1 #12-30 (La Concordia)",
+  "contacto": "Por confirmar",
+  "fundacion": "Años 1930",
+  "vocacion": "mixta",
+  "vocacionDetalle": "Gastronomía + cultura",
+  "descripcion": "Plaza de mercado patrimonial, hoy con cocina tradicional y agenda cultural.",
+  "reconocimiento": "Bien de interés cultural del Distrito.",
+  "lat": 4.59826,
+  "lng": -74.068604,
+  "aprox": false
+ },
+ {
+  "nombre": "Masaya Hostel",
+  "tipo": "Espacio independiente",
+  "foto": "imagenes/masaya.jpg",
+  "responsable": "Masaya (operador privado)",
+  "direccion": "Carrera 2 #12-48 (por confirmar)",
+  "contacto": "Por confirmar",
+  "fundacion": "Por confirmar",
+  "vocacion": "mixta",
+  "vocacionDetalle": "Hospedaje + arte y cultura",
+  "descripcion": "Hostal boutique en casa colonial con programación artística y ambiente cultural.",
+  "reconocimiento": "Casa patrimonial restaurada.",
+  "lat": 4.596734,
+  "lng": -74.069988,
+  "aprox": false
+ },
+ {
+  "nombre": "Fernweh Photography Hostel",
+  "tipo": "Espacio independiente",
+  "foto": "imagenes/fernweh.jpg",
+  "responsable": "Operador privado",
+  "direccion": "La Candelaria (dirección por confirmar)",
+  "contacto": "Por confirmar",
+  "fundacion": "Por confirmar",
+  "vocacion": "mixta",
+  "vocacionDetalle": "Hospedaje + galería fotográfica",
+  "descripcion": "Hostal que funciona también como galería de fotografía.",
+  "reconocimiento": "Espacio que une viaje y arte visual.",
+  "lat": 4.5968,
+  "lng": -74.0715,
+  "aprox": true
+ },
+ {
+  "nombre": "Infiniti",
+  "tipo": "Espacio independiente",
+  "foto": "imagenes/infiniti.jpg",
+  "responsable": "Por confirmar",
+  "direccion": "Carrera 3 #12F-40, Las Aguas",
+  "contacto": "Por confirmar",
+  "fundacion": "Por confirmar",
+  "vocacion": "mixta",
+  "vocacionDetalle": "Bar de cócteles y café",
+  "descripcion": "Bar de cócteles y coffee shop en el sector de Las Aguas, en el borde norte de La Candelaria.",
+  "reconocimiento": "Por confirmar",
+  "lat": 4.6006415,
+  "lng": -74.0688412,
+  "aprox": false
+ },
+ {
+  "nombre": "L'Aldea Casa Cultural",
+  "tipo": "Centro cultural",
+  "foto": "imagenes/aldea-casa-cultural.jpg",
+  "responsable": "Por confirmar",
+  "direccion": "Calle 12C #2-10",
+  "contacto": "Por confirmar",
+  "fundacion": "Por confirmar",
+  "vocacion": "mixta",
+  "vocacionDetalle": "Casa cultural + hospedaje",
+  "descripcion": "Casa cultural independiente en La Candelaria con actividades artísticas y alojamiento.",
+  "reconocimiento": "Por confirmar",
+  "lat": 4.5985,
+  "lng": -74.07,
+  "aprox": true
+ },
+ {
+  "nombre": "R10 Hostal",
+  "tipo": "Espacio independiente",
+  "foto": "imagenes/r10-hostal.jpg",
+  "responsable": "Por confirmar",
+  "direccion": "Calle 12B #5-07",
+  "contacto": "Por confirmar",
+  "fundacion": "Por confirmar",
+  "vocacion": "mixta",
+  "vocacionDetalle": "Hospedaje + cultura",
+  "descripcion": "Hostal en el centro histórico de La Candelaria.",
+  "reconocimiento": "Por confirmar",
+  "lat": 4.5996,
+  "lng": -74.0723,
+  "aprox": true
+ },
+ {
+  "nombre": "Fátima Hostel",
+  "tipo": "Espacio independiente",
+  "foto": "imagenes/fatima-hostel.jpg",
+  "responsable": "Por confirmar",
+  "direccion": "Carrera 3 #11-32",
+  "contacto": "Por confirmar",
+  "fundacion": "Por confirmar",
+  "vocacion": "mixta",
+  "vocacionDetalle": "Hospedaje + cultura",
+  "descripcion": "Hostal en La Candelaria, cerca de los principales museos.",
+  "reconocimiento": "Por confirmar",
+  "lat": 4.5972,
+  "lng": -74.072,
+  "aprox": true
+ },
+ {
+  "nombre": "Café de Homero",
+  "tipo": "Espacio independiente",
+  "foto": "imagenes/cafe-homero.jpg",
+  "responsable": "José Homero Tabares López",
+  "direccion": "Calle 12D #4-11",
+  "contacto": "Por confirmar",
+  "fundacion": "1978",
+  "vocacion": "mixta",
+  "vocacionDetalle": "Café-tertulia + cultura",
+  "descripcion": "Histórico café-tertulia de La Candelaria, punto de encuentro de artistas y estudiantes.",
+  "reconocimiento": "Funciona desde 1978; símbolo de resistencia cultural del barrio.",
+  "lat": 4.5991,
+  "lng": -74.0715,
+  "aprox": true
+ },
+ {
+  "nombre": "Museo de la Chicha",
+  "tipo": "Espacio independiente",
+  "foto": "imagenes/museo-chicha.jpg",
+  "responsable": "Alfredo Ortiz 'El Cacha'",
+  "direccion": "Callejón del Embudo (Chorro de Quevedo)",
+  "contacto": "Por confirmar",
+  "fundacion": "Por confirmar",
+  "vocacion": "mixta",
+  "vocacionDetalle": "Chichería + museo",
+  "descripcion": "Espacio dedicado a la chicha y al legado de la cultura muisca, junto al Chorro de Quevedo.",
+  "reconocimiento": "Recrea la tradición chichera de Bogotá.",
+  "lat": 4.5976,
+  "lng": -74.0699,
+  "aprox": true
+ },
+ {
+  "nombre": "Hostal Casa Colibrí",
+  "tipo": "Espacio independiente",
+  "foto": "imagenes/casa-colibri.jpg",
+  "responsable": "Por confirmar",
+  "direccion": "La Candelaria",
+  "contacto": "Por confirmar",
+  "fundacion": "Por confirmar",
+  "vocacion": "mixta",
+  "vocacionDetalle": "Hospedaje + cultura",
+  "descripcion": "Hostal con ambiente cultural en el centro histórico de La Candelaria.",
+  "reconocimiento": "",
+  "lat": 4.6004603,
+  "lng": -74.0700231,
+  "aprox": false
+ },
+ {
+  "nombre": "Casa Magola",
+  "tipo": "Espacio independiente",
+  "foto": "imagenes/casa-magola.jpg",
+  "responsable": "Por confirmar",
+  "direccion": "La Candelaria (por confirmar)",
+  "contacto": "Por confirmar",
+  "fundacion": "Por confirmar",
+  "vocacion": "mixta",
+  "vocacionDetalle": "Espacio cultural mixto",
+  "descripcion": "Espacio independiente de La Candelaria.",
+  "reconocimiento": "",
+  "lat": 4.5972,
+  "lng": -74.071,
+  "aprox": true
+ },
+ {
+  "nombre": "Casa B",
+  "tipo": "Centro cultural",
+  "foto": "imagenes/casa-b.jpg",
+  "responsable": "Fundación Casa B",
+  "direccion": "Carrera 2 Bis #6D-30 (Belén)",
+  "contacto": "310 772 1479",
+  "fundacion": "2012",
+  "vocacion": "pura",
+  "vocacionDetalle": "Solo cultura",
+  "descripcion": "Centro cultural juvenil de Belén: biblioteca, cine huerta y talleres de cerámica.",
+  "reconocimiento": "Apuesta cultural comunitaria del barrio Belén.",
+  "lat": 4.5919016,
+  "lng": -74.0732826,
+  "aprox": false
+ },
+ {
+  "nombre": "Araneus",
+  "tipo": "Centro cultural",
+  "foto": "imagenes/araneus.jpg",
+  "responsable": "Por confirmar",
+  "direccion": "La Candelaria (por confirmar)",
+  "contacto": "Por confirmar",
+  "fundacion": "Por confirmar",
+  "vocacion": "pura",
+  "vocacionDetalle": "Solo cultura",
+  "descripcion": "Centro cultural de La Candelaria.",
+  "reconocimiento": "",
+  "lat": 4.5968,
+  "lng": -74.0705,
+  "aprox": true
+ },
+ {
+  "nombre": "Colectivo Teatro Independiente",
+  "tipo": "Teatro",
+  "foto": "imagenes/colectivo-teatro.jpg",
+  "responsable": "Por confirmar",
+  "direccion": "La Candelaria (por confirmar)",
+  "contacto": "Por confirmar",
+  "fundacion": "Por confirmar",
+  "vocacion": "pura",
+  "vocacionDetalle": "Solo cultura",
+  "descripcion": "Colectivo de teatro independiente de La Candelaria.",
+  "reconocimiento": "",
+  "lat": 4.597,
+  "lng": -74.0712,
+  "aprox": true
+ },
+ {
+  "nombre": "Fundación Buena Semilla",
+  "tipo": "Centro cultural",
+  "foto": "imagenes/buena-semilla.jpg",
+  "responsable": "Fundación Buena Semilla",
+  "direccion": "Barrio Egipto (por confirmar)",
+  "contacto": "Por confirmar",
+  "fundacion": "Por confirmar",
+  "vocacion": "pura",
+  "vocacionDetalle": "Solo cultura",
+  "descripcion": "Fundación social en Egipto: talleres de tejido, tallado en madera y música.",
+  "reconocimiento": "Transforma vidas a través del tejido y las artesanías.",
+  "lat": 4.5928,
+  "lng": -74.0688,
+  "aprox": true
+ },
+ {
+  "nombre": "Nacho Sánchez",
+  "tipo": "Centro cultural",
+  "foto": "imagenes/nacho-sanchez.jpg",
+  "responsable": "Por confirmar",
+  "direccion": "La Candelaria (por confirmar)",
+  "contacto": "Por confirmar",
+  "fundacion": "Por confirmar",
+  "vocacion": "pura",
+  "vocacionDetalle": "Solo cultura",
+  "descripcion": "Espacio cultural de La Candelaria.",
+  "reconocimiento": "",
+  "lat": 4.5965,
+  "lng": -74.0708,
+  "aprox": true
+ },
+ {
+  "nombre": "S.A Clan",
+  "tipo": "Espacio independiente",
+  "foto": "imagenes/sa-clan.jpg",
+  "responsable": "Yaga Flow (referente Hip Hop)",
+  "direccion": "Calle 10A #4A Este-76, barrio Egipto",
+  "contacto": "322 9250788",
+  "fundacion": "2000",
+  "vocacion": "pura",
+  "vocacionDetalle": "Corporación + emisora Hip Hop",
+  "descripcion": "Corporación y emisora cultural de Hip Hop en el barrio Egipto.",
+  "reconocimiento": "Referente de la cultura Hip Hop de La Candelaria; impulsa la Ruta del Hip Hop en Egipto.",
+  "lat": 4.593044,
+  "lng": -74.068458,
+  "aprox": false
+ },
+ {
+  "nombre": "Museo de Arte Miguel Urrutia (MAMU)",
+  "tipo": "Museo",
+  "foto": "imagenes/mamu.jpg",
+  "responsable": "Banco de la República",
+  "direccion": "Calle 11 #4-21",
+  "contacto": "(601) 343 1316",
+  "fundacion": "2004",
+  "vocacion": "pura",
+  "vocacionDetalle": "Solo cultura · entrada gratuita",
+  "descripcion": "Sede de artes plásticas del Banco de la República: más de 800 obras exhibidas de arte colombiano, latinoamericano e internacional, del siglo XV al XXI.",
+  "reconocimiento": "Su edificio ganó el Premio Nacional de Arquitectura 2006.",
+  "lat": 4.5969,
+  "lng": -74.0729,
+  "aprox": true
+ },
+ {
+  "nombre": "Fundación Casa Rafael Pombo",
+  "tipo": "Centro cultural",
+  "foto": "imagenes/casa-rafael-pombo.jpg",
+  "responsable": "Fundación Rafael Pombo",
+  "direccion": "Calle 10 #5-22",
+  "contacto": "Por confirmar",
+  "fundacion": "1985",
+  "vocacion": "pura",
+  "vocacionDetalle": "Lectura y creación para niños",
+  "descripcion": "Casa natal del poeta Rafael Pombo, dedicada a la promoción de la lectura, el juego y la creatividad infantil (actividad en la casa por confirmar).",
+  "reconocimiento": "Referente de la literatura infantil en Colombia.",
+  "lat": 4.5966,
+  "lng": -74.0741,
+  "aprox": true
+ },
+ {
+  "nombre": "Casa de Citas – Café Cultural",
+  "tipo": "Espacio independiente",
+  "foto": "imagenes/casa-de-citas.jpg",
+  "responsable": "Carlos González (director)",
+  "direccion": "Carrera 3 #12B-35",
+  "contacto": "Por confirmar",
+  "fundacion": "1992",
+  "vocacion": "mixta",
+  "vocacionDetalle": "Restaurante-café + escenario",
+  "descripcion": "Café-restaurante y escenario cultural: poesía, jazz y músicas colombianas en vivo desde 1992.",
+  "reconocimiento": "Por su tarima han pasado Totó la Momposina, Fruko y Juan Manuel Roca.",
+  "lat": 4.5979,
+  "lng": -74.0698,
+  "aprox": true
+ },
+ {
+  "nombre": "Museo Histórico de la Policía Nacional",
+  "tipo": "Museo",
+  "foto": "imagenes/museo-policia.jpg",
+  "responsable": "Policía Nacional de Colombia",
+  "direccion": "Calle 9 #9-27",
+  "contacto": "(601) 515 9677",
+  "fundacion": "Por confirmar",
+  "vocacion": "pura",
+  "vocacionDetalle": "Solo cultura · entrada gratuita",
+  "descripcion": "Historia de la Policía Nacional: armas, uniformes y vehículos, en un edificio patrimonial a pasos de la Plaza de Bolívar.",
+  "reconocimiento": "Entrada gratuita; recorridos guiados de una hora.",
+  "lat": 4.5965,
+  "lng": -74.0776,
+  "aprox": true
+ },
+ {
+  "nombre": "Claustro de San Agustín (Universidad Nacional)",
+  "tipo": "Centro cultural",
+  "foto": "imagenes/claustro-san-agustin.jpg",
+  "responsable": "Universidad Nacional de Colombia",
+  "direccion": "Carrera 8 #7-21",
+  "contacto": "Por confirmar",
+  "fundacion": "s. XVIII",
+  "vocacion": "pura",
+  "vocacionDetalle": "Exposiciones · entrada gratuita",
+  "descripcion": "Claustro colonial junto a la Casa de Nariño; salas de exposición y programación cultural de la Universidad Nacional desde 2006.",
+  "reconocimiento": "Monumento Nacional.",
+  "lat": 4.5941,
+  "lng": -74.0785,
+  "aprox": true
+ },
+ {
+  "nombre": "Casa Museo Francisco José de Caldas",
+  "tipo": "Museo",
+  "foto": "imagenes/casa-caldas.jpg",
+  "responsable": "Por confirmar",
+  "direccion": "Carrera 8 #6-87",
+  "contacto": "(601) 289 6275",
+  "fundacion": "1985",
+  "vocacion": "pura",
+  "vocacionDetalle": "Solo cultura",
+  "descripcion": "Casa donde vivió el sabio Francisco José de Caldas hacia 1806; memoria del científico y prócer de la Independencia.",
+  "reconocimiento": "Monumento Nacional (1944).",
+  "lat": 4.5934,
+  "lng": -74.0789,
+  "aprox": true
+ },
+ {
+  "nombre": "Café Pasaje",
+  "tipo": "Espacio independiente",
+  "foto": "imagenes/cafe-pasaje.jpg",
+  "responsable": "Privado",
+  "direccion": "Plazoleta del Rosario (Carrera 6 con Calle 14)",
+  "contacto": "Por confirmar",
+  "fundacion": "1936",
+  "vocacion": "mixta",
+  "vocacionDetalle": "Café tradicional + tertulias",
+  "descripcion": "El café más antiguo del centro de Bogotá: tertulias políticas, literarias y deportivas desde 1936, frente a la Universidad del Rosario.",
+  "reconocimiento": "En sus mesas se fundó el club Independiente Santa Fe (1941).",
+  "lat": 4.6009,
+  "lng": -74.0731,
+  "aprox": true
+ },
+ {
+  "nombre": "Museo de La Salle",
+  "tipo": "Museo",
+  "foto": "imagenes/museo-la-salle.jpg",
+  "responsable": "Universidad de La Salle",
+  "direccion": "Carrera 2 #10-70",
+  "contacto": "(601) 353 5360",
+  "fundacion": "1904",
+  "vocacion": "pura",
+  "vocacionDetalle": "Solo cultura",
+  "descripcion": "El museo de historia natural más antiguo de Colombia (1904): unas 110.000 piezas de biología, geología y paleontología.",
+  "reconocimiento": "Patrimonio científico y educativo del país.",
+  "lat": 4.5951,
+  "lng": -74.0704,
+  "aprox": true
+ },
+ {
+  "nombre": "Casa Cuervo Urisarri (Instituto Caro y Cuervo)",
+  "tipo": "Museo",
+  "foto": "imagenes/casa-cuervo-urisarri.jpg",
+  "responsable": "Instituto Caro y Cuervo (MinCultura)",
+  "direccion": "Calle 10 #4-69",
+  "contacto": "Por confirmar",
+  "fundacion": "1974 (casa s. XVIII)",
+  "vocacion": "pura",
+  "vocacionDetalle": "Solo cultura · entrada gratuita",
+  "descripcion": "Casa natal del filólogo Rufino José Cuervo, del siglo XVIII y con tres patios; casa museo literaria del Instituto Caro y Cuervo con cuatro salas de exposición.",
+  "reconocimiento": "Patrimonio arquitectónico y cultural (1974).",
+  "lat": 4.5959,
+  "lng": -74.0738,
+  "aprox": true
+ },
+ {
+  "nombre": "Archivo General de la Nación",
+  "tipo": "Centro cultural",
+  "foto": "imagenes/archivo-general.jpg",
+  "responsable": "Archivo General de la Nación",
+  "direccion": "Carrera 6 #6-91",
+  "contacto": "Por confirmar",
+  "fundacion": "1992 (edificio)",
+  "vocacion": "pura",
+  "vocacionDetalle": "Exposiciones · entrada libre",
+  "descripcion": "La memoria documental del país en un edificio insigne de Rogelio Salmona: patios de ladrillo, canales de agua y exposiciones abiertas al público.",
+  "reconocimiento": "Obra premiada en la Bienal de Arquitectura (1994).",
+  "lat": 4.594,
+  "lng": -74.0764,
+  "aprox": true
+ },
+ {
+  "nombre": "Casa Comunitaria La Concordia",
+  "tipo": "Casa comunitaria",
+  "foto": "imagenes/casa-concordia.jpg",
+  "responsable": "Alcaldía Local de La Candelaria",
+  "direccion": "Calle 12D #3-22",
+  "contacto": "casaconcordiacomunitaria@gmail.com",
+  "fundacion": "Por confirmar",
+  "vocacion": "pura",
+  "vocacionDetalle": "Talleres y encuentro comunitario",
+  "descripcion": "Casa comunitaria y cultural de la Alcaldía Local en el barrio La Concordia: talleres, encuentros y programación gratuita para los vecinos.",
+  "reconocimiento": "Red de casas comunitarias de la localidad.",
+  "lat": 4.5991,
+  "lng": -74.0707,
+  "aprox": true
+ },
+ {
+  "nombre": "Casa Comunitaria Belén",
+  "tipo": "Casa comunitaria",
+  "foto": "imagenes/casa-belen.jpg",
+  "responsable": "Alcaldía Local de La Candelaria",
+  "direccion": "Calle 6D #1-61 (Belén)",
+  "contacto": "casacomunitariabelen@gmail.com",
+  "fundacion": "Por confirmar",
+  "vocacion": "pura",
+  "vocacionDetalle": "Talleres y encuentro comunitario",
+  "descripcion": "Casa comunitaria y cultural de la Alcaldía Local en el barrio Belén: talleres, encuentros y actividades gratuitas para la comunidad.",
+  "reconocimiento": "Red de casas comunitarias de la localidad.",
+  "lat": 4.5912,
+  "lng": -74.0721,
+  "aprox": true
+ },
+ {
+  "nombre": "Casa Comunitaria Egipto",
+  "tipo": "Casa comunitaria",
+  "foto": "imagenes/casa-egipto.jpg",
+  "responsable": "Alcaldía Local de La Candelaria",
+  "direccion": "Carrera 2 Este #7-48 (Egipto)",
+  "contacto": "ecasacomunitaria@gmail.com",
+  "fundacion": "Por confirmar",
+  "vocacion": "pura",
+  "vocacionDetalle": "Talleres y encuentro comunitario",
+  "descripcion": "Casa comunitaria y cultural de la Alcaldía Local en el barrio Egipto: talleres, encuentros y programación para los vecinos de la parte alta.",
+  "reconocimiento": "Red de casas comunitarias de la localidad.",
+  "lat": 4.591,
+  "lng": -74.0703,
+  "aprox": true
+ },
+ {
+  "nombre": "Casa Comunitaria Santa Bárbara",
+  "tipo": "Casa comunitaria",
+  "foto": "imagenes/casa-santa-barbara.jpg",
+  "responsable": "Alcaldía Local de La Candelaria",
+  "direccion": "Carrera 8 #6B-36 (Santa Bárbara)",
+  "contacto": "Por confirmar",
+  "fundacion": "Por confirmar",
+  "vocacion": "pura",
+  "vocacionDetalle": "Talleres y encuentro comunitario",
+  "descripcion": "Casa comunitaria y cultural de la Alcaldía Local en el barrio Santa Bárbara: talleres, encuentros y actividades gratuitas.",
+  "reconocimiento": "Red de casas comunitarias de la localidad.",
+  "lat": 4.5937,
+  "lng": -74.0787,
+  "aprox": true
+ },
+ {
+  "nombre": "Casa Comunitaria del Zipa",
+  "tipo": "Casa comunitaria",
+  "foto": "imagenes/casa-zipa.jpg",
+  "responsable": "Alcaldía Local de La Candelaria",
+  "direccion": "Calle 9 #3-37",
+  "contacto": "Por confirmar",
+  "fundacion": "Por confirmar",
+  "vocacion": "pura",
+  "vocacionDetalle": "Talleres y encuentro comunitario",
+  "descripcion": "Casa comunitaria y cultural de la Alcaldía Local: talleres, encuentros y programación gratuita en el corazón de la localidad.",
+  "reconocimiento": "Red de casas comunitarias de la localidad.",
+  "lat": 4.5945,
+  "lng": -74.0735,
+  "aprox": true
+ }
+];
+</script>
+
+<style>
+  :root{
+    --ink:#1d1813;
+    --cream:#faf7f1;
+    --cream-2:#f2ece1;
+    --sand:#f4eee1;
+    --line:#e6ddce;
+    --terra:#b4451f;
+    --terra-deep:#8d3415;
+    --ochre:#c2913f;
+    --muted:#7e7365;
+    --radius:18px;
+    --max:1240px;
+    --shadow:0 18px 40px -18px rgba(60,40,20,.35);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Inter",system-ui,-apple-system,sans-serif;
+    color:var(--ink);background:var(--cream);line-height:1.65;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  h1,h2,h3,.serif{font-family:"Fraunces",Georgia,serif}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  a{color:inherit}
+
+  /* ---------- Navbar ---------- */
+  .nav{position:fixed;top:0;left:0;right:0;z-index:1000;transition:background .35s,box-shadow .35s,padding .35s}
+  .nav-in{max-width:var(--max);margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:20px 24px}
+  .nav .brand{font-family:"Fraunces";font-weight:600;font-size:1.2rem;color:#fff;text-decoration:none;letter-spacing:-.01em}
+  .nav .brand b{color:var(--ochre);font-weight:600}
+  .nav-links{display:flex;gap:26px}
+  .nav-links a{color:rgba(255,255,255,.92);text-decoration:none;font-size:.92rem;font-weight:500;transition:color .2s;position:relative}
+  .nav-links a:hover{color:#fff}
+  .nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:2px;background:var(--ochre);transform:scaleX(0);transition:transform .25s;transform-origin:left}
+  .nav-links a:hover::after{transform:scaleX(1)}
+  .nav.solid{background:rgba(250,247,241,.9);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line),0 10px 30px -20px rgba(0,0,0,.3);padding:0}
+  .nav.solid .nav-in{padding:14px 24px}
+  .nav.solid .brand{color:var(--ink)}
+  .nav.solid .nav-links a{color:var(--muted)}
+  .nav.solid .nav-links a:hover{color:var(--ink)}
+  @media(max-width:640px){.nav-links{display:none}}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;color:#fff}
+  .hero-bg{position:absolute;inset:0;background:url('imagenes/portada.jpg') center/cover no-repeat;animation:zoom 18s ease-out both;z-index:0}
+  @keyframes zoom{from{transform:scale(1.14)}to{transform:scale(1)}}
+  .hero-overlay{position:absolute;inset:0;z-index:1;
+    background:linear-gradient(105deg,rgba(20,13,8,.82) 0%,rgba(20,13,8,.5) 45%,rgba(20,13,8,.28) 100%),
+               linear-gradient(0deg,rgba(20,13,8,.6),rgba(20,13,8,0) 55%)}
+  .hero-content{position:relative;z-index:2;max-width:var(--max);margin:0 auto;padding:120px 24px 90px;width:100%}
+  .hero-content>*{opacity:0;animation:up .85s cubic-bezier(.22,.61,.36,1) forwards}
+  .hero-content>*:nth-child(1){animation-delay:.15s}
+  .hero-content>*:nth-child(2){animation-delay:.28s}
+  .hero-content>*:nth-child(3){animation-delay:.41s}
+  .hero-content>*:nth-child(4){animation-delay:.54s}
+  .hero-content>*:nth-child(5){animation-delay:.67s}
+  @keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+  .eyebrow{display:inline-flex;align-items:center;gap:12px;color:var(--ochre);font-size:.8rem;letter-spacing:.26em;text-transform:uppercase;font-weight:600;margin-bottom:18px}
+  .eyebrow::before{content:"";width:34px;height:2px;background:var(--ochre);flex-shrink:0}
+  .hero h1{font-size:clamp(2.6rem,7vw,5rem);font-weight:600;line-height:1.04;letter-spacing:-.02em;text-shadow:0 4px 30px rgba(0,0,0,.35);max-width:14ch}
+  .hero-sub{max-width:46ch;margin:20px 0 0;color:rgba(255,255,255,.9);font-size:1.1rem}
+  .hero .cifras{display:flex;flex-wrap:wrap;gap:38px;margin:38px 0 34px}
+  .hero .cifras .c b{display:block;font-family:"Fraunces";font-size:2.3rem;font-weight:600;line-height:1}
+  .hero .cifras .c span{font-size:.82rem;color:rgba(255,255,255,.78);letter-spacing:.02em}
+  .btn{display:inline-flex;align-items:center;gap:9px;background:var(--terra);color:#fff;
+    padding:15px 30px;border-radius:999px;font-weight:600;text-decoration:none;font-size:.98rem;
+    box-shadow:0 10px 30px -8px rgba(180,69,31,.6);transition:transform .22s,background .22s,box-shadow .22s}
+  .btn:hover{transform:translateY(-3px);background:var(--terra-deep);box-shadow:0 16px 36px -8px rgba(180,69,31,.7)}
+  .scroll-cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:2;color:rgba(255,255,255,.8);
+    font-size:2rem;text-decoration:none;line-height:1;animation:bob 1.8s ease-in-out 6}
+  @keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+
+  /* ---------- Secciones ---------- */
+  main{position:relative;z-index:3;background:var(--cream)}
+  section.bloque{padding:52px 0}
+  /* Encabezado editorial a dos columnas: título a la izquierda,
+     texto guía a la derecha — sin espacio muerto al costado. */
+  .titulo{margin-bottom:26px;max-width:none;display:grid;grid-template-columns:1fr minmax(0,44ch);
+    gap:4px 56px;align-items:end;padding-bottom:16px;border-bottom:1px solid var(--line);position:relative}
+  .titulo::after{content:"";position:absolute;left:0;bottom:-1px;width:64px;height:2px;background:var(--terra)}
+  .titulo .k{grid-area:1/1;color:var(--terra);font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;
+    display:flex;align-items:center;gap:10px}
+  .titulo .k::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--terra);
+    box-shadow:0 0 0 3px rgba(180,69,31,.18);flex-shrink:0}
+  .titulo h2{grid-area:2/1;font-size:clamp(1.7rem,3.4vw,2.5rem);font-weight:600;letter-spacing:-.015em;margin:6px 0 0}
+  .titulo p{grid-area:1/2/3/3;align-self:end;color:var(--muted);font-size:.95rem;text-align:right;margin:0}
+  @media(max-width:760px){
+    .titulo{grid-template-columns:1fr;gap:2px}
+    .titulo h2{grid-area:auto}
+    .titulo p{grid-area:auto;text-align:left;margin-top:8px}
+  }
+
+  .aviso{background:#fbe9e2;border:1px solid #e7b9a8;color:#7a2e18;padding:15px 18px;border-radius:14px;margin:26px 0 0;font-size:.92rem;line-height:1.5}
+
+  /* ---------- Mapa ---------- */
+  #mapa{height:60vh;min-height:400px;width:100%;border-radius:var(--radius);border:1px solid var(--line);box-shadow:var(--shadow);z-index:1}
+  .leyenda{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .leyenda span{display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--muted);
+    background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 13px}
+  .leyenda i{width:10px;height:10px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
+  .pin span{display:block;width:17px;height:17px;border-radius:50%;background:var(--c);border:2.5px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.45)}
+  .pop{font-family:"Inter",sans-serif;width:200px}
+  .pop img{width:100%;height:100px;object-fit:cover;border-radius:10px;margin-bottom:8px;display:block}
+  .pop b{font-family:"Fraunces";font-size:1rem;display:block;line-height:1.2}
+  .pop .t{font-size:.7rem;color:var(--terra);text-transform:uppercase;letter-spacing:.07em;font-weight:600}
+  .pop .d{font-size:.8rem;color:var(--muted);margin-top:4px}
+  .gmaps{display:inline-flex;align-items:center;gap:5px;color:var(--terra);font-size:.8rem;font-weight:600;text-decoration:none}
+  .gmaps:hover{text-decoration:underline}
+  .pop a.gmaps{margin-top:9px}
+
+  /* ---------- Análisis (banda + resumen + barras) ---------- */
+  #stats-sec{background:var(--sand);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .stats-grid{display:grid;grid-template-columns:280px 1fr;gap:30px 54px;align-items:start}
+  .resumen{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:grid;gap:18px;
+    box-shadow:0 1px 2px rgba(60,40,20,.05)}
+  .resumen .big b{display:block;font-family:"Fraunces",Georgia,serif;font-size:3.2rem;font-weight:600;line-height:1;color:var(--ink)}
+  .resumen .big span{font-size:.76rem;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+  .resumen .splitbar{height:9px;border-radius:999px;overflow:hidden;display:flex;background:var(--cream-2)}
+  .resumen .splitbar i{height:100%}
+  .resumen .split{display:grid;gap:8px;font-size:.85rem;color:var(--muted)}
+  .resumen .split div{display:flex;align-items:center;gap:8px}
+  .resumen .split i{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+  .resumen .mini{font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;line-height:1.6}
+  @media(max-width:860px){.stats-grid{grid-template-columns:1fr}}
+  .barras{display:grid;gap:13px 38px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+  .fila{display:grid;grid-template-columns:172px 1fr 64px;align-items:center;gap:14px}
+  .fila .n{font-size:.9rem;display:flex;align-items:center;gap:8px;font-weight:500}
+  .fila .n i{width:11px;height:11px;border-radius:50%;flex-shrink:0}
+  .track{height:9px;background:var(--cream-2);border-radius:999px;overflow:hidden}
+  .fill{height:100%;border-radius:999px;width:0;transition:width 1.1s cubic-bezier(.22,.61,.36,1)}
+  .fila .p{text-align:right;font-size:.84rem;color:var(--muted);font-variant-numeric:tabular-nums}
+  @media(max-width:520px){.fila{grid-template-columns:118px 1fr 52px;gap:9px}.fila .n{font-size:.8rem}}
+
+  /* ---------- Controles ---------- */
+  .controles{display:flex;flex-wrap:wrap;gap:11px;align-items:center;margin-bottom:30px}
+  .pills{display:flex;flex-wrap:wrap;gap:9px}
+  .pill{border:1px solid var(--line);background:#fff;color:var(--muted);padding:8px 14px;border-radius:999px;cursor:pointer;font-size:.86rem;font-family:inherit;transition:.2s;display:inline-flex;align-items:center;gap:7px}
+  .pill:hover{color:var(--ink);border-color:var(--ink)}
+  .pill.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .pill .n{font-size:.7rem;font-weight:600;background:var(--cream-2);color:var(--muted);border-radius:999px;padding:2px 8px;font-variant-numeric:tabular-nums}
+  .pill.on .n{background:rgba(255,255,255,.16);color:#fff}
+  .search{margin-left:auto;flex:1 1 210px;max-width:300px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:11px 18px;font-size:.92rem;font-family:inherit;color:var(--ink)}
+  .search:focus{outline:none;border-color:var(--terra);box-shadow:0 0 0 3px rgba(180,69,31,.12)}
+
+  /* ---------- Tarjetas ---------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(234px,1fr));gap:18px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;cursor:pointer;display:flex;flex-direction:column;
+    box-shadow:0 1px 2px rgba(60,40,20,.04);transition:transform .28s cubic-bezier(.22,.61,.36,1),box-shadow .28s,border-color .28s;
+    animation:cardIn .55s cubic-bezier(.22,.61,.36,1) both}
+  @keyframes cardIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  .card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:transparent}
+  .card .img{height:152px;background:var(--cream-2);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+  .card .img img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.22,.61,.36,1)}
+  .card:hover .img img{transform:scale(1.07)}
+  .card .img .ico{font-size:2.8rem;opacity:.55}
+  .card .tag{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.95);color:var(--ink);font-size:.7rem;font-weight:600;letter-spacing:.03em;padding:5px 11px;border-radius:999px;display:flex;align-items:center;gap:6px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+  .card .tag i{width:8px;height:8px;border-radius:50%}
+  .card .body{padding:18px 19px 20px;display:flex;flex-direction:column;gap:9px;flex:1}
+  .card h3{font-size:1.18rem;font-weight:600;line-height:1.22;letter-spacing:-.01em}
+  .card .desc{font-size:.88rem;color:var(--muted)}
+  .card .meta{display:grid;gap:5px;font-size:.81rem;margin-top:3px}
+  .card .meta div{display:flex;gap:7px;color:var(--muted)}
+  .card .meta b{color:var(--ink);font-weight:600}
+  .card .gmaps{margin-top:4px}
+  .card .voc{font-size:.72rem;padding:4px 11px;border-radius:999px;align-self:flex-start;margin-top:auto;font-weight:500}
+  .voc.pura{background:var(--cream-2);color:#856134}
+  .voc.mixta{background:#fbe7df;color:var(--terra)}
+  .vacio{grid-column:1/-1;text-align:center;color:var(--muted);padding:54px 0}
+
+  /* ---------- Pie ---------- */
+  footer{background:var(--ink);color:rgba(255,255,255,.72);padding:48px 24px;font-size:.85rem;border-top:3px solid var(--terra)}
+  footer .fin{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr;gap:28px;align-items:start}
+  footer .nota{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:16px 20px;line-height:1.6;margin:0}
+  footer .nota strong{color:#fff}
+  footer a{color:var(--ochre);text-decoration:none}
+  footer a:hover{text-decoration:underline}
+  footer .marca{font-family:"Fraunces";color:#fff;font-size:1.05rem;display:block;margin-bottom:6px}
+  @media(max-width:760px){footer .fin{grid-template-columns:1fr}}
+
+  /* ---------- Reveal al hacer scroll ---------- */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.22,.61,.36,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- Móvil ---------- */
+  @media(max-width:600px){
+    section.bloque{padding:38px 0}
+    .hero-content{padding:104px 22px 72px}
+    .hero .cifras{gap:18px 26px;margin:28px 0 26px}
+    .hero .cifras .c b{font-size:1.85rem}
+    .controles{gap:9px}
+    .search{margin-left:0;max-width:none;width:100%;order:-1}
+    .pills{width:100%}
+    #mapa{height:56vh;min-height:320px}
+    .titulo{margin-bottom:16px}
+    .grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+    .card .img{height:120px}
+    .card .body{padding:13px 13px 15px}
+    .card h3{font-size:1rem}
+  }
+
+  /* ---------- Botón "Ver más" + Modal historia ---------- */
+  .vermas{align-self:flex-start;margin-top:2px;background:none;border:none;color:var(--terra);font-weight:600;font-size:.82rem;cursor:pointer;padding:0;font-family:inherit;display:inline-flex;align-items:center;gap:5px}
+  .vermas:hover{text-decoration:underline}
+  #modal{position:fixed;inset:0;z-index:2000;display:none;align-items:center;justify-content:center;padding:20px}
+  #modal.abierto{display:flex}
+  #modal .backdrop{position:absolute;inset:0;background:rgba(20,14,8,.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+  #modal .caja{position:relative;background:var(--cream);border-radius:20px;max-width:560px;width:100%;max-height:88vh;overflow:auto;box-shadow:0 30px 70px -20px rgba(20,12,6,.7);animation:modalIn .35s cubic-bezier(.22,.61,.36,1)}
+  @keyframes modalIn{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none}}
+  #modal .foto{height:220px;background:var(--cream-2);position:relative;display:flex;align-items:center;justify-content:center;border-radius:20px 20px 0 0;overflow:hidden}
+  #modal .foto img{width:100%;height:100%;object-fit:cover}
+  #modal .foto .ico{font-size:4rem;opacity:.5}
+  #modal .cerrar{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:none;background:rgba(255,255,255,.92);color:var(--ink);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(0,0,0,.25);z-index:2}
+  #modal .cerrar:hover{background:#fff}
+  #modal .cont{padding:24px 26px 28px}
+  #modal .tipo{font-size:.74rem;color:var(--terra);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+  #modal h3{font-size:1.7rem;font-weight:600;margin:6px 0 14px;line-height:1.15}
+  #modal .hist{font-size:.96rem;color:#3a332b;line-height:1.7;margin-bottom:16px}
+  #modal .dato{display:flex;gap:9px;background:var(--cream-2);border-left:3px solid var(--ochre);border-radius:0 10px 10px 0;padding:11px 14px;font-size:.88rem;color:#5a4f40;line-height:1.55;margin-bottom:18px}
+  #modal .datos{display:grid;gap:7px;font-size:.86rem;border-top:1px solid var(--line);padding-top:16px}
+  #modal .datos div{display:flex;gap:8px;color:var(--muted)}
+  #modal .datos b{color:var(--ink);font-weight:600}
+  #modal .mapbtn{display:inline-flex;margin-top:16px;align-items:center;gap:8px;background:var(--terra);color:#fff;padding:11px 20px;border-radius:999px;font-weight:600;font-size:.9rem;text-decoration:none}
+  #modal .mapbtn:hover{background:var(--terra-deep)}
+  @media(max-width:600px){ #modal h3{font-size:1.4rem} #modal .foto{height:170px} #modal .cont{padding:20px 18px 24px} }
+
+  /* ---------- Accesibilidad: menos movimiento ---------- */
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .reveal,.hero-content>*{opacity:1!important;transform:none!important}
+    .fill{transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a href="#top" class="brand">La <b>Candelaria</b></a>
+    <nav class="nav-links">
+      <a href="#mapa-sec">Mapa</a>
+      <a href="#stats-sec">Cifras</a>
+      <a href="#dir-sec">Directorio</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="eyebrow">Mapeo cultural · Bogotá D.C.</span>
+    <h1>Lugares artísticos de La Candelaria</h1>
+    <p class="hero-sub">Museos, teatros, iglesias y arte urbano del corazón histórico de Bogotá, reunidos en un mapa interactivo.</p>
+    <div class="cifras" id="cifras"></div>
+    <div class="hero-cta"><a href="#mapa-sec" class="btn">Explorar el mapa →</a></div>
+  </div>
+  <a href="#mapa-sec" class="scroll-cue" aria-label="Bajar al contenido">⌄</a>
+</section>
+
+<main>
+  <div class="wrap"><div id="aviso" class="aviso" hidden></div></div>
+
+  <section class="bloque reveal" id="mapa-sec">
+    <div class="wrap">
+      <div class="titulo">
+        <div class="k">Ubicación</div>
+        <h2>Mapa interactivo</h2>
+        <p>Haz clic en un punto para ver el lugar y abrir cómo llegar en Google Maps. Los filtros de abajo también afectan el mapa.</p>
+      </div>
+      <div id="mapa"></div>
+      <div class="leyenda" id="leyenda"></div>
+    </div>
+  </section>
+
+  <section class="bloque reveal" id="stats-sec">
+    <div class="wrap">
+      <div class="titulo">
+        <div class="k">Análisis</div>
+        <h2>Distribución por categoría</h2>
+        <p>Porcentaje sobre el total de espacios registrados. Las cifras se recalculan solas al actualizar los datos.</p>
+      </div>
+      <div class="stats-grid">
+        <aside class="resumen" id="resumen"></aside>
+        <div class="barras" id="barras"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloque reveal" id="dir-sec">
+    <div class="wrap">
+      <div class="titulo">
+        <div class="k">Directorio</div>
+        <h2>Todos los espacios</h2>
+        <p>Filtra por una o varias categorías (puedes elegir varias), busca por nombre o haz clic en una tarjeta para verla en el mapa.</p>
+      </div>
+      <div class="controles">
+        <div class="pills" id="pills"></div>
+        <input class="search" id="search" type="search" placeholder="Buscar lugar…" />
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="fin">
+    <div class="nota">
+      <strong>Nota metodológica.</strong> Los datos se administran en una hoja de cálculo de <strong>Google Sheets</strong>
+      y se actualizan en vivo (en esta versión de portafolio los datos están congelados). Provienen de fuentes públicas (Banco de la República, Ministerio de Cultura, IDARTES,
+      IDPC, Secretaría de Cultura de Bogotá y sitios oficiales). Los campos <em>"Por confirmar"</em> aún no tienen
+      fuente verificada; las coordenadas marcadas como <em>aproximadas</em> deben ajustarse en campo.
+    </div>
+    <div>
+      <span class="marca">La Candelaria</span> · Fotografías de
+      <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a> ·
+      Mapa <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>
+      · Proyecto de mapeo cultural · Bogotá D.C. · 2026
+    </div>
+  </div>
+</footer>
+
+<script>
+/* =================================================================
+   ESTA PÁGINA LEE SUS DATOS EN VIVO DESDE GOOGLE SHEETS (formato CSV).
+   Para cambiar la información: edita la hoja de cálculo en Google Sheets
+   y recarga la página. No hay que tocar este código ni volver a publicar.
+   (Si Google Sheets no responde, usa el respaldo embebido window.DATOS.)
+   ================================================================= */
+
+/* ====== Categorías: ícono + color ====== */
+const CAT = {
+  "Museo":               {ic:"🏛️",color:"#2f6db0"},
+  "Teatro":              {ic:"🎭",color:"#b4451f"},
+  "Centro cultural":     {ic:"🎨",color:"#2f8f6b"},
+  "Galería de arte":     {ic:"🖼️",color:"#7a4fae"},
+  "Biblioteca":          {ic:"📚",color:"#b5852b"},
+  "Iglesia patrimonial": {ic:"⛪",color:"#6f7d3a"},
+  "Arte urbano":         {ic:"🖌️",color:"#c2536f"},
+  "Espacio público":     {ic:"⛲",color:"#4f8a99"},
+  "Espacio independiente":{ic:"✨",color:"#9c6b4f"},
+  "Casa comunitaria":    {ic:"🏘️",color:"#a3488a"}
+};
+const cat = t => CAT[t] || {ic:"📍",color:"#888"};
+
+/* ====== Mapa (se crea de una vez) ====== */
+const map = L.map("mapa",{scrollWheelZoom:false}).setView([4.5975,-74.0728],16);
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
+  maxZoom:19, subdomains:"abc",
+  attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+}).addTo(map);
+map.on("click",()=>map.scrollWheelZoom.enable());
+map.on("mouseout",()=>map.scrollWheelZoom.disable());
+const capa = L.layerGroup().addTo(map);
+const marcadores = {};
+
+/* ====== Estado ====== */
+let LUGARES = [];
+let filtros = new Set();   // vacío = todas las categorías
+let texto = "";
+
+/* ====== Utilidades de dibujo ====== */
+function pinIcon(t){
+  return L.divIcon({className:"pin",html:`<span style="--c:${cat(t).color}"></span>`,iconSize:[17,17],iconAnchor:[8,8]});
+}
+function gmaps(l){
+  // Con coordenada exacta se manda el punto preciso; con coordenada aproximada, solo la dirección.
+  // Nunca se manda el nombre: Google lo confundía con lugares homónimos (p. ej. en La Candelaria de Medellín).
+  const destino = (!l.aprox && !isNaN(l.lat) && !isNaN(l.lng))
+    ? l.lat + "," + l.lng
+    : l.direccion + ", La Candelaria, Bogotá, Colombia";
+  return "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(destino);
+}
+// Si una foto no carga, la reemplaza por el emoji de la categoría (evita el ícono de "imagen rota")
+function imgError(el, ic){
+  const span = document.createElement("span");
+  span.className = "ico";
+  span.textContent = ic || "🏛️";
+  el.replaceWith(span);
+}
+function popupHtml(l){
+  const img = l.foto ? `<img src="${l.foto}" alt="${l.nombre}" onerror="this.remove()">` : "";
+  return `<div class="pop">${img}<span class="t">${l.tipo}</span><b>${l.nombre}</b>`+
+         `<span class="d">📍 ${l.direccion}</span>`+
+         `<a class="gmaps" href="${gmaps(l)}" target="_blank" rel="noopener">📍 Cómo llegar (Google Maps) ↗</a></div>`;
+}
+function pintarMapa(indices){
+  capa.clearLayers();
+  indices.forEach(i=>capa.addLayer(marcadores[i]));
+}
+function focusLugar(i){
+  document.getElementById("mapa").scrollIntoView({behavior:"smooth",block:"center"});
+  map.setView([LUGARES[i].lat,LUGARES[i].lng],18,{animate:true});
+  setTimeout(()=>marcadores[i].openPopup(),380);
+}
+/* ====== Historias ampliadas — solo lugares con información relevante ====== */
+const HISTORIAS = {
+  "Museo Botero":{h:"Funciona en una mansión colonial restaurada del centro histórico. En el año 2000, Fernando Botero donó a Colombia toda esta colección con dos condiciones: que la entrada fuera siempre gratuita y que las obras nunca se vendieran ni se separaran. Reúne 123 piezas del propio maestro —sus inconfundibles figuras voluminosas en pintura y escultura— y 85 obras de grandes artistas internacionales: Picasso, Dalí, Monet, Renoir, Chagall y Klimt, entre otros. Es uno de los museos más visitados del país.",d:"Botero exigió por contrato que la colección permaneciera unida y gratuita para siempre."},
+  "Museo del Oro":{h:"El Banco de la República creó el museo en 1939 al comprar el 'Poporo Quimbaya', para frenar el saqueo y la fundición del oro prehispánico. Hoy custodia unas 34.000 piezas de orfebrería y miles de objetos de cerámica, hueso y piedra de culturas como muisca, quimbaya, zenú, tairona y calima. Su pieza más célebre es la Balsa Muisca, que representa la ceremonia de la laguna de Guatavita. El recorrido termina en 'La Ofrenda', una sala circular y oscura que se ilumina para mostrar miles de objetos de oro.",d:"La leyenda de 'El Dorado' nació de esa ceremonia: un cacique cubierto en polvo de oro se sumergía en la laguna como ofrenda a los dioses."},
+  "Casa de Moneda":{h:"En este conjunto colonial funcionó, desde 1620-1621, la primera casa de acuñación del Nuevo Reino de Granada, y la primera de toda América en acuñar monedas de oro. Durante siglos aquí se fabricó la moneda del país. Hoy alberga la Colección Numismática del Banco de la República —que cuenta la historia del dinero en Colombia— y comparte el conjunto con el Museo de Arte y el Museo Botero. La entrada es gratuita.",d:"Las monedas de oro acuñadas aquí circularon por todo el imperio español de la época."},
+  "Museo Colonial":{h:"Ocupa un claustro jesuita del siglo XVII, donde funcionaron las primeras aulas universitarias de la ciudad. Reúne la colección más completa de arte de los siglos XVI a XVIII en Colombia: pintura, escultura, mobiliario, platería y orfebrería religiosa. Destaca el conjunto de obras de Gregorio Vásquez de Arce y Ceballos, el pintor más importante del arte colonial neogranadino.",d:"Guarda la mayor colección de obras de Gregorio Vásquez, considerado el 'maestro' de la pintura colonial."},
+  "Museo de Bogotá":{h:"Es el museo de la ciudad, dedicado a contar cómo Bogotá pasó de villa colonial a gran metrópoli. Tiene su sede principal en la Casa Sámano, casona del siglo XVIII, y conserva fotografías, planos, mapas y objetos que documentan la transformación urbana. Lo administra el Instituto Distrital de Patrimonio Cultural (IDPC).",d:"Su archivo fotográfico es una de las memorias visuales más valiosas de la capital."},
+  "Museo de la Independencia – Casa del Florero":{h:"Esta casa esquinera frente a la Plaza de Bolívar fue la tienda del comerciante español José González Llorente. El 20 de julio de 1810, una disputa por el préstamo de un florero terminó en la revuelta que dio inicio al proceso de independencia. Desde 1960 es museo y conserva el célebre florero (restaurado), banderas, documentos y objetos de la época.",d:"Por este episodio el 20 de julio es la fecha de la Independencia de Colombia: todo empezó por un florero roto."},
+  "Museo Iglesia Santa Clara":{h:"Fue la iglesia del convento de las monjas clarisas, construida en el siglo XVII. Tiene una sola nave cubierta por una bóveda decorada con motivos dorados y cerca de cien pinturas y esculturas de tema religioso. Es un ejemplo excepcional del arte conventual de la Colonia y funciona como museo desde 1975.",d:"Las clarisas vivían en clausura total: asistían a misa sin ser vistas, ocultas tras las celosías del coro."},
+  "Casa Museo Quinta de Bolívar":{h:"Esta casa de campo, rodeada de jardines al pie de Monserrate, fue entregada a Simón Bolívar en 1820 como agradecimiento de la naciente república. El Libertador la habitó por temporadas, acompañado de Manuela Sáenz. Es museo desde 1922 y conserva mobiliario, objetos personales y la atmósfera de una hacienda de inicios del siglo XIX.",d:"En 1828 Manuela Sáenz ayudó a Bolívar a escapar por una ventana de un intento de asesinato; por eso la llaman la 'Libertadora del Libertador'."},
+  "Teatro Colón":{h:"Inaugurado en 1892 sobre un teatro anterior, fue diseñado por el arquitecto italiano Pietro Cantini inspirándose en los grandes teatros europeos. Su estilo neoclásico combina una fachada de mármol con un interior de palcos dorados, terciopelo rojo y un techo pintado con musas. El telón de boca fue pintado a mano por el italiano Annibale Gatti. Es el teatro nacional de Colombia, Monumento Nacional, y ofrece visitas guiadas gratuitas.",d:"Se construyó para celebrar los 400 años de la llegada de Colón a América; de ahí su nombre."},
+  "Teatro La Candelaria":{h:"Nació en 1966 cuando Santiago García y un grupo de artistas e intelectuales fundaron un teatro independiente y experimental. Fue cuna de la 'creación colectiva', un método en el que las obras se construyen entre todo el grupo en lugar de seguir a un solo autor. Su repertorio abordó la historia y la realidad social colombiana y le valió premios internacionales. Es una de las salas más influyentes del teatro latinoamericano.",d:"Lleva más de medio siglo de actividad ininterrumpida en una casona de la Calle 12."},
+  "Biblioteca Luis Ángel Arango":{h:"Inaugurada por el Banco de la República en 1958, es una de las bibliotecas más visitadas del mundo y un eje de la vida cultural del centro. Además de sus enormes salas de lectura y su acervo de millones de piezas, alberga una sala de conciertos de excelente acústica, salas de exposición y la colección de arte del Banco.",d:"Su sala de conciertos es uno de los escenarios más prestigiosos de Bogotá para la música de cámara."},
+  "Centro Cultural Gabriel García Márquez":{h:"Obra del arquitecto Rogelio Salmona —uno de los más importantes de Colombia—, se inauguró en 2008. El edificio en ladrillo, con rampas en espiral y una fachada curva, se asoma sobre los tejados del centro histórico hacia los cerros. Alberga una de las librerías más grandes del Fondo de Cultura Económica, salas de exposición, café y auditorio.",d:"Fue uno de los últimos proyectos de Salmona y lleva el nombre del Nobel colombiano Gabriel García Márquez."},
+  "Casa de Poesía Silva":{h:"Ocupa la casa donde el poeta José Asunción Silva pasó sus últimos años y murió en 1896. En 1986 se convirtió en la primera 'casa de poesía' del mundo hispanohablante. Ofrece recitales, talleres, una biblioteca especializada y una fonoteca con grabaciones de poetas leyendo su propia obra.",d:"Silva, autor del célebre 'Nocturno', es una de las figuras fundadoras de la poesía moderna en lengua española."},
+  "Chorro de Quevedo":{h:"La tradición ubica aquí el sitio donde se habría fundado Bogotá en 1538. La pequeña plazoleta toma su nombre de una pila de agua (un 'chorro') del fraile Quevedo. Hoy es el corazón bohemio de La Candelaria: cuenteros, músicos, artesanos y cafés se reúnen alrededor, y los callejones vecinos están cubiertos de murales.",d:"El vecino Callejón del Embudo, angosto y empedrado, es una de las calles más antiguas y fotografiadas de la ciudad."},
+  "Plaza de Bolívar":{h:"Es la plaza principal de Bogotá desde la fundación de la ciudad en 1539. A su alrededor se levantan los grandes poderes del país: la Catedral Primada, el Capitolio Nacional (Congreso), el Palacio Liévano (Alcaldía) y el Palacio de Justicia. En el centro se alza la estatua de Simón Bolívar, inaugurada en 1846 y considerada el primer monumento público de la ciudad.",d:"Ha sido escenario de los grandes hechos del país, desde celebraciones hasta el trágico asalto al Palacio de Justicia en 1985."},
+  "Iglesia de Nuestra Señora de la Candelaria":{h:"Construida por los agustinos recoletos entre 1686 y 1703, le da el nombre al barrio y a toda la localidad. Su fachada de dos torres y su interior conservan retablos y arte de la Colonia. Está dedicada a la Virgen de la Candelaria y fue declarada Monumento Nacional en 1975.",d:"El nombre 'Candelaria' viene de la fiesta de la Candelaria (2 de febrero), cuando se bendicen las velas o 'candelas'."},
+  "Catedral Primada de Colombia":{h:"El templo actual, de estilo neoclásico, se construyó entre 1807 y 1823 según el diseño del fraile y arquitecto Domingo de Petrés, tras varios edificios anteriores derribados por terremotos. Es la iglesia matriz de Colombia y preside la Plaza de Bolívar. En su interior reposan los restos de próceres como Antonio Nariño y del fundador de la ciudad, Gonzalo Jiménez de Quesada.",d:"Guarda un valioso conjunto de arte religioso y un imponente órgano de tubos."},
+  "Iglesia de San Francisco":{h:"Levantada entre 1550 y 1567, es la iglesia más antigua que se conserva en pie en Bogotá. Su gran tesoro es el retablo del altar mayor: una imponente obra tallada en madera y cubierta en pan de oro, de estilo mudéjar, considerada una de las cumbres del arte colonial. Está junto a la Avenida Jiménez, en el límite norte de La Candelaria.",d:"Pese a estar rodeada de tráfico y comercio, su interior dorado es un verdadero oasis de arte colonial."},
+  "Iglesia de San Ignacio":{h:"Templo de los jesuitas iniciado en 1610, de estilo barroco, fue una de las construcciones religiosas más ambiciosas de la Colonia. Su interior conserva retablos, pinturas y un rico patrimonio artístico. Estuvo ligado al colegio y la universidad jesuitas del centro histórico.",d:"Se inspiró en la iglesia del Gesù de Roma, el modelo de los templos jesuitas en todo el mundo."},
+  "Iglesia de San Agustín":{h:"Construida entre 1637 y 1668 por la orden de San Agustín, se ubica a pocos pasos de la Casa de Nariño (sede presidencial). Conserva retablos dorados y un importante conjunto de arte religioso colonial. Es Monumento Nacional.",d:"Durante las guerras civiles del siglo XIX llegó a ser ocupada y dañada, y tuvo que ser restaurada más de una vez."},
+  "Santuario de Nuestra Señora del Carmen":{h:"Es uno de los templos más llamativos de Bogotá por sus franjas horizontales rojas y blancas. De estilo neogótico con influencia florentina, se terminó en 1938 y está a cargo de la comunidad salesiana. Su interior, de gran altura, tiene vitrales, bóvedas estrelladas y una decoración muy detallada.",d:"Su fachada de rayas rojas y blancas, única en la ciudad, lo convierte en uno de los lugares más fotografiados del centro."},
+  "Camarín del Carmen":{h:"Fue la capilla del convento de las monjas carmelitas descalzas, levantado en el siglo XVII, y es una de las edificaciones religiosas más antiguas de la ciudad. Tras su restauración se convirtió en una elegante sala para teatro, conciertos, ópera y eventos, con capacidad para unas 500 personas.",d:"Su nombre alude al 'camarín', el pequeño recinto detrás del altar donde se vestía la imagen de la Virgen."},
+  "Museo Arqueológico Casa del Marqués de San Jorge (MUSA)":{h:"Funciona en la casa del siglo XVIII que perteneció al Marqués de San Jorge, uno de los pocos títulos nobiliarios de la Nueva Granada. Es un bello ejemplo de arquitectura doméstica colonial, con patios y balcones de madera. Alberga más de 13.000 piezas de cerámica prehispánica, una de las colecciones más grandes del país.",d:"La casa misma es una joya: conserva la estructura de una vivienda noble de la Bogotá colonial."},
+  "Museo de Trajes Regionales":{h:"Ocupa la casa colonial donde vivió Manuela Sáenz, la compañera de Simón Bolívar conocida como la 'Libertadora del Libertador'. El museo, de la Universidad de América, exhibe trajes, textiles y técnicas tradicionales de las distintas regiones de Colombia, desde lo indígena hasta lo contemporáneo.",d:"La casa fue hogar de una de las mujeres más influyentes de la independencia."},
+  "Plaza de Mercado La Concordia":{h:"Es una de las plazas de mercado históricas de Bogotá, construida en los años 1930 en el sector de La Concordia. Declarada bien de interés cultural, fue restaurada y hoy combina los puestos tradicionales de frutas y comida con restaurantes, cocina típica y programación cultural.",d:"Las plazas de mercado se consideran patrimonio vivo: allí se conservan saberes y sabores tradicionales del país."},
+  "Espacio Odeón":{h:"Es un centro de arte contemporáneo que desde 2011 ocupa el edificio del antiguo Teatro Odeón (o Teatro Popular de Bogotá). Recupera ese espacio histórico para exposiciones, performances, ferias de arte y proyectos de artistas emergentes y experimentales.",d:"Conecta el patrimonio del viejo teatro con la creación artística más actual de la ciudad."},
+  "Fundación Gilberto Alzate Avendaño (FUGA)":{h:"Es la entidad cultural del Distrito en el centro de Bogotá, creada en 1970 y llamada así por un dirigente político y orador. Programa exposiciones, conciertos, teatro y festivales —incluida buena parte de la agenda de hip hop y cultura urbana del centro— y cuenta con biblioteca pública.",d:"Es una de las entidades que impulsa los 'Distritos Creativos' y la vida cultural de La Candelaria."},
+  "Casa B":{h:"Es un centro cultural comunitario en el barrio Belén, la parte más alta de La Candelaria. Fue fundado en 2012 por tres amigos colombianos que querían fortalecer el tejido social del barrio a través del arte. Ofrece biblioteca, un 'cine huerta' que une cine y agricultura urbana, taller de cerámica y talleres gratuitos para niños, jóvenes y adultos.",d:"La idea nació de un encuentro casual de sus fundadores en Inglaterra, con el sueño de crear un espacio cultural en su barrio."},
+  "S.A Clan":{h:"Es una corporación y emisora dedicada a la cultura Hip Hop en el barrio Egipto. Forma a jóvenes en los elementos del hip hop —MC, breakdance, DJ y grafiti— y produce eventos. Impulsa una 'Ruta del Hip Hop' que muestra el barrio a través de esta cultura, convirtiéndolo en un referente del movimiento en La Candelaria.",d:"Su trabajo ha ayudado a transformar, mediante el arte urbano, la imagen de un barrio históricamente estigmatizado."}
+};
+
+/* ====== Modal (ventana flotante con historia) ====== */
+function abrirModal(i){
+  const l=LUGARES[i], c=cat(l.tipo), info=HISTORIAS[l.nombre]||{};
+  document.getElementById("modalFoto").innerHTML = l.foto
+    ? `<img src="${l.foto}" alt="${l.nombre}" onerror="imgError(this,'${c.ic}')">` : `<span class="ico">${c.ic}</span>`;
+  document.getElementById("modalCont").innerHTML =
+    `<span class="tipo">${c.ic} ${l.tipo}</span>`+
+    `<h3>${l.nombre}</h3>`+
+    `<p class="hist">${info.h||""}</p>`+
+    (info.d ? `<div class="dato">💡 <span><b>Dato curioso:</b> ${info.d}</span></div>` : ``)+
+    `<div class="datos">`+
+      `<div>📍 <span><b>Dirección:</b> ${l.direccion}</span></div>`+
+      `<div>📅 <span><b>Fundación:</b> ${l.fundacion}</span></div>`+
+      `<div>👤 <span><b>Responsable:</b> ${l.responsable}</span></div>`+
+      (l.contacto && !/acceso libre|por confirmar/i.test(l.contacto) ? `<div>📞 <span><b>Contacto:</b> ${l.contacto}</span></div>`:``)+
+      (l.reconocimiento ? `<div>🏆 <span>${l.reconocimiento}</span></div>`:``)+
+    `</div>`+
+    `<a class="mapbtn" href="${gmaps(l)}" target="_blank" rel="noopener">📍 Cómo llegar (Google Maps) ↗</a>`;
+  const m=document.getElementById("modal");
+  m.classList.add("abierto"); m.setAttribute("aria-hidden","false");
+  document.body.style.overflow="hidden";
+}
+function cerrarModal(){
+  const m=document.getElementById("modal");
+  m.classList.remove("abierto"); m.setAttribute("aria-hidden","true");
+  document.body.style.overflow="";
+}
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") cerrarModal(); });
+
+/* ====== Ajustar el mapa a los lugares filtrados ====== */
+function ajustarMapaFiltro(){
+  const capas=[]; capa.eachLayer(x=>capas.push(x));
+  if(capas.length>1){
+    map.fitBounds(L.featureGroup(capas).getBounds(), {padding:[40,40], maxZoom:17});
+  } else if(capas.length===1){
+    map.setView(capas[0].getLatLng(), 17, {animate:true});
+  }
+}
+
+function tarjeta(l,i){
+  const c = cat(l.tipo);
+  const img = l.foto ? `<img src="${l.foto}" alt="${l.nombre}" loading="lazy" onerror="imgError(this,'${c.ic}')">` : `<span class="ico">${c.ic}</span>`;
+  const delay = Math.min(i,12)*45;
+  const tieneHist = !!HISTORIAS[l.nombre];
+  return `<article class="card" style="animation-delay:${delay}ms" onclick="focusLugar(${i})">
+    <div class="img">${img}<span class="tag"><i style="background:${c.color}"></i>${l.tipo}</span></div>
+    <div class="body">
+      <h3>${l.nombre}</h3>
+      <p class="desc">${l.descripcion}</p>
+      <div class="meta">
+        <div>📍 <span><b>${l.direccion}</b></span></div>
+        <div>👤 <span>${l.responsable}</span></div>
+        <div>📅 <span>Fundación: ${l.fundacion}</span></div>
+        ${l.aprox?`<div>📌 <span>Ubicación aproximada en el mapa</span></div>`:``}
+        ${l.reconocimiento?`<div>🏆 <span>${l.reconocimiento}</span></div>`:``}
+      </div>
+      <a class="gmaps" href="${gmaps(l)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">📍 Cómo llegar (Google Maps) ↗</a>
+      ${tieneHist?`<button class="vermas" onclick="event.stopPropagation();abrirModal(${i})">📖 Ver más e historia</button>`:``}
+      <span class="voc ${l.vocacion}">${l.vocacion==="mixta"?"Vocación mixta":"Vocación pura"}</span>
+    </div>
+  </article>`;
+}
+function render(){
+  const indices=[];
+  LUGARES.forEach((l,i)=>{
+    const okF = filtros.size===0 || filtros.has(l.tipo);
+    const okT = l.nombre.toLowerCase().includes(texto)||l.descripcion.toLowerCase().includes(texto);
+    if(okF&&okT) indices.push(i);
+  });
+  const grid=document.getElementById("grid");
+  grid.innerHTML = indices.length ? indices.map(i=>tarjeta(LUGARES[i],i)).join("")
+                                  : `<p class="vacio">No se encontraron lugares con esos criterios.</p>`;
+  pintarMapa(indices);
+}
+
+/* ====== Bloques que dependen de los datos ====== */
+function cifras(){
+  const total = LUGARES.length;
+  const cats = new Set(LUGARES.map(l=>l.tipo)).size;
+  const mixtas = LUGARES.filter(l=>l.vocacion==="mixta").length;
+  document.getElementById("cifras").innerHTML = `
+    <div class="c"><b>${total}</b><span>espacios</span></div>
+    <div class="c"><b>${cats}</b><span>categorías</span></div>
+    <div class="c"><b>${total-mixtas}</b><span>vocación pura</span></div>
+    <div class="c"><b>${mixtas}</b><span>vocación mixta</span></div>`;
+  // Panel resumen de la sección Análisis (datos reales, recalculados al cargar)
+  const res = document.getElementById("resumen");
+  if(res){
+    const puras = total-mixtas;
+    const pPura = Math.round(puras/total*100), pMixta = 100-pPura;
+    const conFoto = LUGARES.filter(l=>l.foto).length;
+    const conHist = LUGARES.filter(l=>HISTORIAS[l.nombre]).length;
+    res.innerHTML = `
+      <div class="big"><b>${total}</b><span>Espacios culturales</span></div>
+      <div class="split">
+        <div class="splitbar"><i style="width:${pPura}%;background:var(--ochre)"></i><i style="width:${pMixta}%;background:var(--terra)"></i></div>
+        <div><i style="background:var(--ochre)"></i>Vocación pura · ${puras} (${pPura}%)</div>
+        <div><i style="background:var(--terra)"></i>Vocación mixta · ${mixtas} (${pMixta}%)</div>
+      </div>
+      <div class="mini">${cats} categorías · ${conFoto} con fotografía · ${conHist} con historia ampliada</div>`;
+  }
+}
+function barras(){
+  const total = LUGARES.length, conteo = {};
+  LUGARES.forEach(l=>conteo[l.tipo]=(conteo[l.tipo]||0)+1);
+  const filas = Object.entries(conteo).sort((a,b)=>b[1]-a[1]);
+  document.getElementById("barras").innerHTML = filas.map(([t,n])=>{
+    const pct = Math.round(n/total*100), c = cat(t).color;
+    return `<div class="fila">
+      <span class="n"><i style="background:${c}"></i>${t}</span>
+      <span class="track"><span class="fill" style="background:${c}" data-p="${pct}"></span></span>
+      <span class="p">${pct}% · ${n}</span>
+    </div>`;
+  }).join("");
+}
+function leyenda(){
+  document.getElementById("leyenda").innerHTML = Object.keys(CAT)
+    .filter(t=>LUGARES.some(l=>l.tipo===t))
+    .map(t=>`<span><i style="background:${CAT[t].color}"></i>${t}</span>`).join("");
+}
+function pills(){
+  const tipos=["Todos",...new Set(LUGARES.map(l=>l.tipo))];
+  const cnt={}; LUGARES.forEach(l=>cnt[l.tipo]=(cnt[l.tipo]||0)+1);
+  const cont=document.getElementById("pills");
+  cont.innerHTML=tipos.map(t=>{
+    const label = t==="Todos" ? "Todos" : cat(t).ic+" "+t;
+    const n = t==="Todos" ? LUGARES.length : cnt[t];
+    return `<button class="pill ${t==="Todos"?"on":""}" data-t="${t}">${label}<span class="n">${n}</span></button>`;
+  }).join("");
+  function sync(){
+    cont.querySelectorAll(".pill").forEach(x=>{
+      const xt=x.dataset.t;
+      x.classList.toggle("on", xt==="Todos" ? filtros.size===0 : filtros.has(xt));
+    });
+  }
+  cont.querySelectorAll(".pill").forEach(b=>b.addEventListener("click",()=>{
+    const t=b.dataset.t;
+    if(t==="Todos") filtros.clear();
+    else { filtros.has(t) ? filtros.delete(t) : filtros.add(t); }
+    sync(); render(); ajustarMapaFiltro();
+  }));
+}
+
+/* ====== Animación de barras cuando entran en pantalla ====== */
+function animarBarras(){
+  document.querySelectorAll(".fill").forEach(f=>f.style.width=f.dataset.p+"%");
+}
+
+/* ====== Construye todo una vez cargados los datos ====== */
+function iniciar(){
+  Object.keys(marcadores).forEach(k=>delete marcadores[k]);
+  LUGARES.forEach((l,i)=>{
+    marcadores[i] = L.marker([l.lat,l.lng],{icon:pinIcon(l.tipo)}).bindPopup(popupHtml(l));
+  });
+  cifras(); barras(); leyenda(); pills(); render();
+  setTimeout(()=>{ map.invalidateSize(); }, 200);
+}
+
+function mostrarError(msg){
+  const a=document.getElementById("aviso");
+  a.hidden=false;
+  a.innerHTML="⚠️ No se pudieron cargar los datos (<b>"+msg+"</b>).<br>"+
+    "Revisa tu conexión a internet y recarga la página. Si el problema continúa, "+
+    "verifica que la hoja de Google Sheets siga publicada en la web como CSV.";
+  document.getElementById("grid").innerHTML='<p class="vacio">Sin datos para mostrar.</p>';
+}
+
+/* ====== Carga de datos desde Google Sheets (CSV público) ====== */
+// Versión de portafolio: los datos están congelados en window.DATOS (no se consulta la hoja en vivo).
+const CSV_URL = "";
+
+function parsearCSV(texto){
+  const filas=[]; let fila=[], campo="", dentro=false;
+  for(let i=0;i<texto.length;i++){
+    const c=texto[i];
+    if(c==='"'){ if(dentro&&texto[i+1]==='"'){campo+='"';i++;}else dentro=!dentro; }
+    else if(c===','&&!dentro){ fila.push(campo);campo=""; }
+    else if((c==='\n'||c==='\r')&&!dentro){
+      if(c==='\r'&&texto[i+1]==='\n')i++;
+      fila.push(campo);campo="";
+      if(fila.some(v=>v))filas.push(fila);
+      fila=[];
+    }else campo+=c;
+  }
+  if(campo||fila.length){fila.push(campo);if(fila.some(v=>v))filas.push(fila);}
+  return filas;
+}
+
+function normalizarFoto(v){
+  v = (v||"").trim();
+  if(!v) return "";
+  // Link de Google Drive (compartir → "Cualquier persona con el enlace"): se convierte a imagen directa
+  const drive = v.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=view&)?id=)([\w-]+)/i);
+  if(drive) return "https://lh3.googleusercontent.com/d/" + drive[1] + "=w1000";
+  if(/^https?:\/\//i.test(v)) return v;      // link de internet: se usa tal cual
+  v = v.replace(/^imagenes\//i, "");         // tolera que escriban "imagenes/nombre.jpg"
+  return "imagenes/" + v;                    // nombre de archivo: se busca en la carpeta
+}
+
+// Tolera diferencias de mayúsculas, tildes, espacios o plural al escribir la categoría en Sheets
+// (ej. "Casa Comunitaria", "casas comunitarias" o "museo" → "Casa comunitaria" / "Museo")
+function normalizarTipo(v){
+  const limpiar = s => (s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\s+/g," ").trim();
+  const plural = s => { let resto=false; return s.split(" ").map(p => { if(resto) return p; if(p==="de"||p==="del"||p==="y"){ resto=true; return p; } return /[aeiou]$/.test(p) ? p+"s" : p+"es"; }).join(" "); };
+  const clave = limpiar(v);
+  if(!clave) return (v||"").trim();
+  for(const t of Object.keys(CAT)){
+    const k = limpiar(t);
+    if(clave===k || clave===plural(k)) return t;
+  }
+  return (v||"").trim();                     // categoría desconocida: se muestra tal cual
+}
+
+async function cargarDatos(){
+  try{
+    if(!CSV_URL) throw new Error("modo demostración");
+    const resp = await fetch(CSV_URL + "&_=" + Date.now());
+    if(!resp.ok) throw new Error("Google Sheets devolvió error " + resp.status);
+    let texto = await resp.text();
+    texto = texto.replace(/^﻿/, ""); // quitar BOM si viene al inicio
+    const filas = parsearCSV(texto);
+    if(filas.length<2) throw new Error("CSV vacío");
+    const cabecera = filas[0];
+    const idx = {};
+    cabecera.forEach((h,i) => idx[h.trim()] = i);
+    const get = (f,col) => {
+      const v = f[idx[col]];
+      return v !== undefined ? String(v).trim() : "";
+    };
+    const num = v => parseFloat(String(v).replace(",","."));
+    LUGARES = filas.slice(1).map(f=>({
+      nombre: get(f,"Nombre"),
+      tipo: normalizarTipo(get(f,"Tipo")),
+      foto: normalizarFoto(get(f,"Foto")),
+      responsable: get(f,"Responsable")||"Por confirmar",
+      direccion: get(f,"Dirección"),
+      contacto: get(f,"Contacto")||"Por confirmar",
+      fundacion: get(f,"Año de fundación")||"Por confirmar",
+      vocacion: get(f,"Vocación").toLowerCase().includes("mixta")?"mixta":"pura",
+      vocacionDetalle: get(f,"Detalle de vocación"),
+      descripcion: get(f,"Descripción"),
+      reconocimiento: get(f,"Reconocimiento"),
+      lat: num(get(f,"Latitud")),
+      lng: num(get(f,"Longitud")),
+      aprox: get(f,"Ubicación aproximada").toLowerCase().startsWith("s")
+    })).filter(l=>l.nombre&&!isNaN(l.lat)&&!isNaN(l.lng));
+    if(!LUGARES.length) throw new Error("el CSV no tiene filas con coordenadas válidas (¿columnas Latitud/Longitud vacías?)");
+    iniciar();
+  }catch(e){
+    if(window.DATOS&&window.DATOS.length){
+      LUGARES=window.DATOS;
+      iniciar();
+    }else{
+      mostrarError(e.message);
+    }
+  }
+}
+
+/* ====== Navbar: sólida al hacer scroll ====== */
+const nav=document.getElementById("nav");
+const onScroll=()=>nav.classList.toggle("solid", window.scrollY>60);
+onScroll(); window.addEventListener("scroll",onScroll,{passive:true});
+
+/* ====== Reveal de secciones al entrar en pantalla ====== */
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add("in");
+      if(e.target.id==="stats-sec") setTimeout(animarBarras,250);
+      io.unobserve(e.target);
+    }
+  });
+},{threshold:0, rootMargin:"0px 0px -40px 0px"});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+// Seguro: si una sección muy alta no se reveló, mostrarla de todos modos
+setTimeout(()=>document.querySelectorAll(".reveal:not(.in)").forEach(el=>{
+  el.classList.add("in");
+  if(el.id==="stats-sec") animarBarras();
+}), 1800);
+
+/* Buscador */
+document.getElementById("search").addEventListener("input", e=>{ texto=e.target.value.toLowerCase().trim(); render(); });
+
+/* Arranque */
+document.getElementById("grid").innerHTML='<p class="vacio">Cargando lugares…</p>';
+cargarDatos();
+</script>
+
+<!-- Ventana flotante (modal) con la historia del lugar -->
+<div id="modal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="backdrop" onclick="cerrarModal()"></div>
+  <div class="caja">
+    <button class="cerrar" onclick="cerrarModal()" aria-label="Cerrar">✕</button>
+    <div class="foto" id="modalFoto"></div>
+    <div class="cont" id="modalCont"></div>
+  </div>
+</div>
+<!-- Aviso de versión de portafolio -->
+<a href="../" class="demo-badge" title="Volver al portafolio">← Portafolio · versión demostrativa</a>
+<style>
+  .demo-badge{position:fixed;left:16px;bottom:16px;z-index:9999;background:rgba(20,20,20,.86);color:#fff;
+    font:500 13px/1 Inter,system-ui,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none;
+    box-shadow:0 4px 14px rgba(0,0,0,.25);backdrop-filter:blur(4px)}
+  .demo-badge:hover{background:#000}
+  @media print{.demo-badge{display:none}}
+</style>
+</body>
+</html>

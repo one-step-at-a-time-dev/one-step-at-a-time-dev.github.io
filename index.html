@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carlos Julián Valenzuela García · Portafolio</title>
+<meta name="description" content="Portafolio de Carlos Julián Valenzuela García: desarrollo web, datos e inteligencia artificial.">
+<meta property="og:title" content="Carlos Julián Valenzuela García · Portafolio">
+<meta property="og:description" content="Desarrollo web, datos e inteligencia artificial. Proyectos de mapeo cultural de La Candelaria, Bogotá.">
+<meta property="og:locale" content="es_CO">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23b4451f'/><text x='50' y='66' font-size='46' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'>CV</text></svg>">
+<style>
+  :root{
+    --bg:#faf7f2; --card:#fff; --ink:#1d1b18; --muted:#5f5a52; --line:#e6dfd3;
+    --accent:#b4451f; --accent-ink:#fff; --tag:#f3ece2;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{--bg:#151412; --card:#1f1d1a; --ink:#f1ece4; --muted:#b3ab9f; --line:#33302b; --tag:#2a2723}
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  a{color:var(--accent)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+
+  header{padding:72px 0 40px}
+  .eyebrow{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
+  h1{font-size:clamp(2rem,4.5vw,3rem);line-height:1.1;margin:.3em 0 .35em;letter-spacing:-.01em}
+  .lead{font-size:1.12rem;color:var(--muted);max-width:720px;margin:0}
+  .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.92rem;border:1px solid var(--line);color:var(--ink);background:var(--card)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .btn:hover{filter:brightness(.96)}
+
+  h2{font-size:1.35rem;margin:56px 0 18px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+
+  .proyecto{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:28px}
+  .proyecto .shot{display:block;padding:22px 0 22px 22px;align-self:center}
+  .proyecto img{width:100%;aspect-ratio:16/10;height:auto;object-fit:cover;object-position:left top;display:block;border:1px solid var(--line);border-radius:10px}
+  .proyecto .txt{padding:26px 26px 26px 0}
+  .proyecto h3{margin:0 0 6px;font-size:1.3rem}
+  .proyecto .sub{color:var(--muted);margin:0 0 14px;font-size:.95rem}
+  .proyecto ul{margin:0 0 16px;padding-left:18px}
+  .proyecto li{margin:3px 0}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px;padding:0;list-style:none}
+  .tags li{background:var(--tag);border-radius:6px;padding:3px 9px;font-size:.8rem;font-weight:600;color:var(--muted);margin:0}
+  .nota{font-size:.82rem;color:var(--muted);margin:14px 0 0}
+
+  .repos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  .repo{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;text-decoration:none;color:var(--ink)}
+  .repo:hover{border-color:var(--accent)}
+  .repo b{color:var(--accent)}
+  .repo p{margin:6px 0 0;color:var(--muted);font-size:.92rem}
+
+  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+  .skill{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .skill b{display:block;margin-bottom:4px}
+  .skill span{color:var(--muted);font-size:.92rem}
+
+  footer{margin:64px 0 40px;color:var(--muted);font-size:.85rem}
+
+  @media (max-width:760px){
+    .proyecto{grid-template-columns:1fr}
+    .proyecto .shot{padding:18px 18px 0}
+    .proyecto .txt{padding:0 22px 24px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">Portafolio</div>
+  <h1>Carlos Julián Valenzuela García</h1>
+  <p class="lead">Estudiante de Ingeniería Informática y Tecnólogo en Análisis y Desarrollo de Software, en Bogotá. Hago sitios web que personas sin formación técnica pueden mantener, trabajo con datos y construyo aplicaciones con modelos de lenguaje (LLM).</p>
+  <div class="links">
+    <a class="btn primary" href="#proyectos">Ver proyectos</a>
+    <a class="btn" href="https://github.com/one-step-at-a-time-dev" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</header>
+
+<main>
+<h2 id="proyectos">Proyectos destacados</h2>
+
+<article class="proyecto">
+  <a class="shot" href="lugares/"><img src="capturas/lugares.png" alt="Captura del sitio Lugares artísticos de La Candelaria" loading="lazy"></a>
+  <div class="txt">
+    <h3>Lugares artísticos de La Candelaria</h3>
+    <p class="sub">Mapeo cultural del centro histórico de Bogotá</p>
+    <ul>
+      <li>Mapa interactivo con más de 60 espacios culturales: museos, teatros, casas comunitarias y arte urbano.</li>
+      <li>Buscador, filtros por categoría y una sección de cifras que se calcula con los datos.</li>
+      <li>El contenido se administra desde Google Sheets. El equipo lo actualiza sin tocar el código.</li>
+      <li>Tolera errores de escritura en las categorías y convierte enlaces de Google Drive en imágenes.</li>
+    </ul>
+    <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Leaflet</li><li>OpenStreetMap</li><li>Google Sheets</li></ul>
+    <a class="btn primary" href="lugares/">Ver demo →</a>
+    <p class="nota">Versión demostrativa con los datos congelados. El código fuente es privado.</p>
+  </div>
+</article>
+
+<article class="proyecto">
+  <a class="shot" href="artistas/"><img src="capturas/artistas.png" alt="Captura del sitio Archivo comunitario de artistas de La Candelaria" loading="lazy"></a>
+  <div class="txt">
+    <h3>Artistas de La Candelaria</h3>
+    <p class="sub">Archivo comunitario de artistas del barrio</p>
+    <ul>
+      <li>Fichas de artistas con biografía, obras, videos, música y redes sociales, y filtros por disciplina.</li>
+      <li>Google Sheets como gestor de contenido, con tres pestañas: Artistas, Obras y Enlaces.</li>
+      <li>Respaldo automático en CSV en cada compilación: si Google no responde, el sitio sigue funcionando.</li>
+      <li>Privacidad: cada artista decide si se muestra su foto y si se publica su ficha.</li>
+    </ul>
+    <ul class="tags"><li>Astro</li><li>TypeScript</li><li>JavaScript</li><li>Google Sheets</li><li>Netlify</li></ul>
+    <a class="btn primary" href="artistas/">Ver demo →</a>
+    <p class="nota">Versión demostrativa con artistas de ejemplo. El código fuente es privado.</p>
+  </div>
+</article>
+
+<h2>Otros repositorios</h2>
+<div class="repos">
+  <a class="repo" href="https://github.com/one-step-at-a-time-dev/lab1-xml-oracle" target="_blank" rel="noopener">
+    <b>lab1-xml-oracle</b>
+    <p>Almacenamiento y validación de ficheros XML en Oracle. PL/SQL.</p>
+  </a>
+  <a class="repo" href="https://github.com/one-step-at-a-time-dev/lab2-indices-oracle" target="_blank" rel="noopener">
+    <b>lab2-indices-oracle</b>
+    <p>Índices y restricciones en Oracle (Bases de Datos Avanzadas). PL/SQL.</p>
+  </a>
+</div>
+
+<h2>Competencias</h2>
+<div class="skills">
+  <div class="skill"><b>Desarrollo web</b><span>HTML, CSS, JavaScript, Astro, TypeScript</span></div>
+  <div class="skill"><b>Datos</b><span>SQL, Oracle PL/SQL, Python, Excel avanzado, tableros</span></div>
+  <div class="skill"><b>Inteligencia artificial</b><span>LangChain, API de OpenAI, embeddings, Pinecone, RAG, MCP</span></div>
+  <div class="skill"><b>Certificación</b><span>Associate AI Engineer for Developers (DataCamp, 2026)</span></div>
+</div>
+</main>
+
+<footer>
+  © 2026 Carlos Julián Valenzuela García · Bogotá D.C., Colombia
+</footer>
+
+</div>
+</body>
+</html>
